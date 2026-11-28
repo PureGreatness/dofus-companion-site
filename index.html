@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Dofus Companion: app de mercado para jogadores de Dofus Unity</title>
-<meta name="description" content="Lê os preços que vês no mercado do Dofus Unity e mostra que itens compensa comprar, fabricar ou vender. Para Windows, só para amigos.">
+<title>Dofus Companion: mercado, profissões, Almanax e missões para Dofus Unity</title>
+<meta name="description" content="Lê o que o Dofus Unity te mostra e diz o que compensa: flips no mercado, receitas, subir profissões, o Almanax e o caminho das missões. Para Windows, só para amigos.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Dofus Companion: app de mercado para jogadores de Dofus Unity">
-<meta property="og:description" content="Os preços do mercado do Dofus Unity, lidos enquanto jogas, com o lucro de cada flip.">
+<meta property="og:title" content="Dofus Companion: mercado, profissões, Almanax e missões para Dofus Unity">
+<meta property="og:description" content="Flips, receitas, profissões, Almanax e missões do Dofus Unity, lidos enquanto jogas.">
 <meta property="og:image" content="share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.ico">
@@ -64,15 +64,27 @@
   .flip-card__line { display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; border-top: 1px solid #273648; color: #b8c6d7; }
   .flip-card__line b { color: #f0f4fa; font-weight: 500; font-variant-numeric: tabular-nums; }
   .flip-card__line--win b { color: #8bd8ba; }
-  #funcoes .panel { --p-h: 300px; background: #0e151e; }
+  #economia .panel { --p-h: 230px; background: #0e151e; }
+  #personagem .panel { --p-h: 300px; background: #0e151e; }
   .hero__art { --ground-bg: #22344d; }
-  #funcoes .panel img { object-position: 0 0; }
+  #economia .panel img, #personagem .panel img { object-position: 0 0; }
+  .overlay-card { right: 0; bottom: 0; width: 300px; border-radius: 12px; overflow: hidden; border: 1px solid #35485e;
+                  box-shadow: 0 24px 60px rgb(0 0 0 / .5); }
+  .overlay-card img, .ov-stack img { display: block; width: 100%; height: auto; }
+  .ov-stack { position: relative; min-height: 440px; }
+  .ov-stack > div { position: absolute; border-radius: 12px; overflow: hidden; border: 1px solid #35485e; box-shadow: 0 24px 60px rgb(0 0 0 / .45); }
+  .ov-stack .ov-a { left: 0; top: 0; width: 31%; }
+  .ov-stack .ov-b { left: 67%; top: 4%; width: 33%; }
+  .ov-stack .ov-c { left: 34%; top: 10%; width: 30%; }
+  .ov-list { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--s-5); font-size: 18px; line-height: 1.55; color: var(--muted); }
+  .ov-list b { color: var(--ink); font-weight: 600; }
+  @media (max-width: 639px) { .ov-stack { min-height: 420px; } .overlay-card { width: 200px; } }
   .steps { margin: 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: var(--s-7); }
   .steps li { counter-increment: s; display: grid; grid-template-columns: 40px 1fr; gap: var(--s-4); font-size: 20px; line-height: 1.6; }
   .steps li::before { content: counter(s); display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
                       background: var(--surface); color: var(--accent); font-weight: 500; }
   #instalar .stats { grid-template-columns: minmax(0, 1fr); gap: var(--s-7); align-content: start; }
-  @media (max-width: 639px) { #funcoes .panel { --p-h: 170px; } .steps li { font-size: 16px; } }
+  @media (max-width: 639px) { #economia .panel { --p-h: 130px; } #personagem .panel { --p-h: 220px; } .steps li { font-size: 16px; } }
 </style>
 </head>
 <body>
@@ -87,19 +99,25 @@
     <a class="nav__logo" href="#top"><img src="logo.png" alt="" width="28" height="28">Dofus Companion</a>
     <nav class="nav__links" aria-label="Principal">
       <div class="nav__item">
-        <a class="nav__link" href="#funcoes">Funções <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="nav__link" href="#economia">Funções <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <div class="nav__menu">
           <div class="wrap grid">
             <div class="menu-col span-4">
-              <p class="t-label">No mercado</p>
-              <a href="#funcoes">Oportunidades<span>Os flips com mais lucro</span></a>
-              <a href="#funcoes">Pop-up de flips<span>A resposta ao abrir um item</span></a>
-              <a href="#funcoes">Vender equipamento<span>O preço justo das tuas peças</span></a>
+              <p class="t-label">Economia</p>
+              <a href="#economia">Flips no mercado<span>Os itens com mais lucro</span></a>
+              <a href="#economia">Planeador de receitas<span>Várias receitas, uma lista de compras</span></a>
+              <a href="#economia">Subir profissão<span>A rota até ao nível que queres</span></a>
+              <a href="#economia">Lucros e kamas<span>O que entrou e saiu, por dia</span></a>
             </div>
             <div class="menu-col span-4">
-              <p class="t-label">Começar</p>
-              <a href="#instalar">Instalação<span>Três passos, uma vez</span></a>
-              <a href="#descarregar">Download<span>Com o código de acesso</span></a>
+              <p class="t-label">Personagem</p>
+              <a href="#personagem">Almanax<span>Os dias que compensam</span></a>
+              <a href="#personagem">Guia de missões<span>O que falta e para onde ir</span></a>
+            </div>
+            <div class="menu-col span-4">
+              <p class="t-label">Por cima do jogo</p>
+              <a href="#overlays">Overlays<span>Pop-up, cartões e listas</span></a>
+              <a href="#overlays">Editar overlays<span>Arrasta e alinha com Alt+E</span></a>
             </div>
           </div>
         </div>
@@ -120,44 +138,87 @@
   <section class="hero hero--collage" data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text grid hero__grid">
       <div class="hero__text span-5">
-        <h1 id="hero-h">App de mercado para jogadores de Dofus Unity</h1>
-        <p class="hero__lead">Lê os preços enquanto percorres o mercado do jogo e mostra o que compensa comprar para revender, fabricar ou vender. Para Windows, 64 MB.</p>
-        <div class="btn-row"><a class="btn btn--primary" href="#descarregar">Descarregar a app<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#funcoes">Ver as funções</a></div>
+        <h1 id="hero-h">App companion para jogadores de Dofus Unity</h1>
+        <p class="hero__lead">Mercado, profissões, Almanax e missões: lê o que o jogo te mostra e diz que flips fazer, que receitas fabricar, que oferenda compensa e para onde ir. Para Windows.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="#descarregar">Descarregar a app<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#economia">Ver as funções</a></div>
         <p class="hero__proof">Só lê o tráfego do jogo e nunca lhe envia nada.</p>
       </div>
-      <div class="hero__art span-6 start-7" role="img" aria-label="O Mercado do Dofus Companion com um item aberto, e o pop-up a dizer que o flip compensa">
-        <div class="ly-piece ly-piece--main" aria-hidden="true"><img src="img/app-mercado.webp" alt="" width="1280" height="800" fetchpriority="high"></div>
-        <div class="ly-piece flip-card" aria-hidden="true" data-ly-steps="700">
-          <div class="flip-card__row"><h3>Asa de Vulkórnio Índigo</h3><span class="flip-card__chip" data-step data-step-at="3">Vale a pena</span></div>
-          <div class="flip-card__line" data-step><span>Comprar x100</span><b>44.444</b></div>
-          <div class="flip-card__line" data-step><span>Revender 100 × x1 a</span><b>640</b></div>
-          <div class="flip-card__line flip-card__line--win" data-step><span>Lucro depois da taxa</span><b>+18.276</b></div>
-        </div>
+      <div class="hero__art span-6 start-7" role="img" aria-label="O Almanax do Dofus Companion com os próximos dias, e a lista de compras das oferendas por cima">
+        <div class="ly-piece ly-piece--main" aria-hidden="true"><img src="img/almanax.webp" alt="" width="1080" height="680" fetchpriority="high"></div>
+        <div class="ly-piece overlay-card" aria-hidden="true"><img src="img/lista-almanax.webp" alt="" width="340" height="310"></div>
       </div>
     </div></div>
   </section>
 
-  <section class="section" id="funcoes" aria-labelledby="funcoes-h">
+  <section class="section" id="economia" aria-labelledby="economia-h" style="--hm: 2">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="funcoes-h">Funções no mercado. <span class="muted">O jogo continua igual.</span></h2>
+        <h2 id="economia-h">Economia no Dofus Unity. <span class="muted">Do mercado à bancada.</span></h2>
       </div>
       <div class="grid">
-        <article class="card card--row card--open span-4">
-          <h3>Os flips do mercado com mais lucro</h3>
-          <p>Ordena os itens lidos pelo lucro depois da taxa e diz quanto capital fica empatado.</p>
+        <article class="card card--row card--open span-3">
+          <h3>Separador de flips do Mercado</h3>
+          <p>Os itens lidos ordenados pelo lucro depois da taxa, e um pop-up ao abrir cada item.</p>
           <div class="panel"><img class="frame__img" src="img/oportunidades.webp" alt="Separador Oportunidades com um item, o custo de compra e o lucro previsto" loading="lazy" width="980" height="715"></div>
         </article>
-        <article class="card card--row card--open span-4">
-          <h3>Pop-up de flips no mercado do jogo</h3>
-          <p>Um pop-up por cima do jogo mostra o preço de compra e de revenda, lote a lote.</p>
-          <div class="panel"><img class="frame__img" src="img/popup.webp" alt="Pop-up de flip com os lotes x1 a x1000, o preço de compra, o de revenda e o lucro" loading="lazy" width="980" height="716" style="object-position: 50% 0"></div>
+        <article class="card card--row card--open span-3">
+          <h3>Planeador de receitas</h3>
+          <p>Várias receitas juntas: compras somadas, a mochila usada uma vez, lotes inteiros e o lucro de cada uma.</p>
+          <div class="panel"><img class="frame__img" src="img/planeador.webp" alt="Planeador com quatro receitas, o lucro de cada uma e o lucro do plano" loading="lazy" width="1080" height="680"></div>
         </article>
-        <article class="card card--row card--open span-4">
-          <h3>Preço justo para o teu equipamento</h3>
-          <p>Compara as tuas peças com as que estão à venda e sugere o preço justo.</p>
-          <div class="panel"><img class="frame__img" src="img/vender.webp" alt="Separador Vender com uma peça da mochila e os preços justo e máximo" loading="lazy" width="980" height="715"></div>
+        <article class="card card--row card--open span-3">
+          <h3>Rota para subir profissão</h3>
+          <p>A rota mais barata ou com mais lucro até ao nível que queres, etapa a etapa, com receitas para trocar.</p>
+          <div class="panel"><img class="frame__img" src="img/subir-profissao.webp" alt="Subir profissão com a rota de Alfaiate, o custo, o que rende e as etapas" loading="lazy" width="1080" height="680"></div>
         </article>
+        <article class="card card--row card--open span-3">
+          <h3>Página de Lucros e kamas</h3>
+          <p>O que entrou e saiu por dia: mercado, combates, missões, zaaps e taxas.</p>
+          <div class="panel"><img class="frame__img" src="img/lucros.webp" alt="Lucros da semana com as entradas, as saídas e de onde veio cada parte" loading="lazy" width="1080" height="680"></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="personagem" aria-labelledby="personagem-h" style="--hm: 2">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="personagem-h">Almanax e Guia de missões. <span class="muted">O dia certo e o caminho certo.</span></h2>
+      </div>
+      <div class="grid">
+        <article class="card card--row card--open span-6">
+          <h3>Almanax dos próximos 14 dias</h3>
+          <p>O bónus, a oferenda, quanto custa e o que rende para o teu nível. Os dias que compensam ficam marcados.</p>
+          <div class="panel"><img class="frame__img" src="img/almanax.webp" alt="Calendário do Almanax com a oferenda, o custo e o que cada dia rende" loading="lazy" width="1080" height="680"></div>
+        </article>
+        <article class="card card--row card--open span-6">
+          <h3>Guia de missões</h3>
+          <p>O que falta em cada missão e para onde ir, com dicas de guias da comunidade. O guia vem sempre indicado.</p>
+          <div class="panel"><img class="frame__img" src="img/missoes.webp" alt="Guia de missões com o livro de missões e os objetivos da missão aberta" loading="lazy" width="1080" height="680"></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="overlays" aria-labelledby="overlays-h" style="--hm: 2">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="overlays-h">Overlays por cima do jogo. <span class="muted">Ficam onde os pões.</span></h2>
+      </div>
+      <div class="grid grid--top fill">
+        <div class="span-5">
+          <ul class="ov-list">
+            <li><b>Pop-up do mercado</b> com a compra, a revenda e o lucro, lote a lote.</li>
+            <li><b>Cartão da missão</b> com o próximo objetivo e o /travel.</li>
+            <li><b>Lista de compras</b> do Almanax e do plano, que se risca sozinha com a mochila.</li>
+            <li><b>Editar overlays</b> com Alt+E: arrastas, alinhas e escondes cada um.</li>
+          </ul>
+        </div>
+        <div class="ov-stack span-6 start-7" role="img" aria-label="A lista de overlays, a lista de compras do Almanax e o cartão da missão por cima do jogo">
+          <div class="ov-a"><img src="img/overlays.webp" alt="" loading="lazy" width="314" height="465"></div>
+          <div class="ov-b"><img src="img/lista-almanax.webp" alt="" loading="lazy" width="340" height="310"></div>
+          <div class="ov-c"><img src="img/cartao-missao.webp" alt="" loading="lazy" width="380" height="764"></div>
+        </div>
       </div>
     </div>
   </section>
@@ -174,7 +235,7 @@
           <li>Abre a app antes de entrar no jogo. A partir daí atualiza-se sozinha.</li>
         </ol>
         <div class="span-6 start-7 stats" data-moment="counter-rolls">
-          <div class="stat"><p class="t-stat">64 MB</p><p class="t-small muted">o instalador, com tudo o que a app precisa</p></div>
+          <div class="stat"><p class="t-stat">67 MB</p><p class="t-small muted">o instalador, com tudo o que a app precisa</p></div>
           <div class="stat"><p class="t-stat">3 h</p><p class="t-small muted">entre cada procura de atualizações</p></div>
           <div class="stat"><p class="t-stat">0 €</p><p class="t-small muted">sem conta nem subscrição</p></div>
         </div>
@@ -219,9 +280,9 @@
       <div class="grid">
         <div class="span-6 stack-4">
           <a class="nav__logo" href="#top"><img src="logo.png" alt="" width="28" height="28">Dofus Companion</a>
-          <p class="footer__lede">Uma app de mercado para Dofus Unity, feita por um jogador para os amigos.</p>
+          <p class="footer__lede">Uma app para Dofus Unity, feita por um jogador para os amigos.</p>
         </div>
-        <div class="span-6 start-7 footer__col"><h3>Página</h3><ul><li><a href="#funcoes">Funções</a></li><li><a href="#instalar">Instalação</a></li></ul></div>
+        <div class="span-6 start-7 footer__col"><h3>Página</h3><ul><li><a href="#economia">Economia</a></li><li><a href="#personagem">Almanax e missões</a></li><li><a href="#overlays">Overlays</a></li><li><a href="#instalar">Instalação</a></li></ul></div>
       </div>
       <div class="footer__legal">
         <span>&copy; 2026 PureGreatness. Dofus é uma marca da Ankama; este projeto não é afiliado à Ankama.</span>

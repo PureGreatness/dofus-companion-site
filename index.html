@@ -269,18 +269,18 @@
           <form class="form" id="dl" action="https://tfnlkgfvnjjpjilbnpmx.supabase.co/functions/v1/download" method="post" novalidate>
             <div class="field"><label for="f-code">Código de acesso</label>
               <input id="f-code" name="code" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" required aria-describedby="f-code-err">
-              <p class="field__error" id="f-code-err" hidden>Escreve o código que o Diogo te deu, com os traços.</p></div>
+              <p class="field__error" id="f-code-err" hidden>Escreve o código de acesso que te deram, com os traços.</p></div>
             <div class="btn-row"><button class="btn btn--primary" type="submit">Descarregar a app</button></div>
             <p class="form__status" role="status" data-form-status></p>
             <p class="t-small muted" id="dl-meta">DofusCompanionSetup para Windows 10 e 11. O download começa logo.</p>
           </form>
         </div>
-        <!-- keys (as in the AION 2 Companion): ask with a nickname, the Diogo approves in admin.html, the key shows up here.
+        <!-- keys (as in the AION 2 Companion): ask with a nickname, the admin approves in admin.html, the key shows up here.
              No login: this browser keeps a random recovery code (localStorage); the server only keeps its SHA-256. -->
         <div class="span-6 start-7 keycard" id="key">
           <form class="form" id="key-ask" novalidate data-fix="Escreve o teu nickname.">
             <h3 class="t-h3">Pedir a key</h3>
-            <p class="muted">A app só abre com uma key. Escreve o teu nickname: o Diogo aprova e a key aparece aqui.</p>
+            <p class="muted">A app só abre com uma key. Escreve o teu nickname: quando o pedido for aprovado, a key aparece aqui.</p>
             <div class="field"><label for="f-nick">Nickname</label>
               <input id="f-nick" name="nickname" type="text" autocomplete="nickname" maxlength="32" minlength="2" required aria-describedby="f-nick-err">
               <p class="field__error" id="f-nick-err" hidden>Escreve o teu nickname (2 a 32 letras).</p></div>
@@ -345,7 +345,7 @@
   (function () {
     var f = document.getElementById('f-code'), e = document.getElementById('f-code-err');
     if (new URLSearchParams(location.search).get('erro')) {
-      e.textContent = 'Esse código não está certo. Confirma-o com o Diogo e escreve-o outra vez.';
+      e.textContent = 'Esse código não está certo. Confirma-o e escreve-o outra vez.';
       e.hidden = false; f.setAttribute('aria-invalid', 'true');
       history.replaceState(null, '', location.pathname + '#descarregar');
     }
@@ -375,10 +375,10 @@
         .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { j._status = r.status; return j; }); });
     }
     var TEXT = {
-      pending: ['À espera', 'pill--wait', 'O Diogo ainda não aprovou. Volta mais tarde: esta página mostra a key quando ele aprovar.'],
+      pending: ['À espera', 'pill--wait', 'O pedido ainda não foi aprovado. Volta mais tarde: esta página mostra a key quando for aprovado.'],
       approved: ['Aprovado', 'pill--ok', 'Abre a app e cola a key. Ela fica ligada ao PC onde a ativares pela primeira vez.'],
       rejected: ['Recusado', 'pill--no', 'O teu pedido foi recusado.'],
-      revoked: ['Revogada', 'pill--no', 'A tua key foi revogada. Fala com o Diogo.']
+      revoked: ['Revogada', 'pill--no', 'A tua key foi revogada.']
     };
     function show(j, code) {
       var t = TEXT[j.status] || TEXT.pending;

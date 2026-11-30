@@ -84,6 +84,22 @@
   .steps li::before { content: counter(s); display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
                       background: var(--surface); color: var(--accent); font-weight: 500; }
   #instalar .stats { grid-template-columns: minmax(0, 1fr); gap: var(--s-7); align-content: start; }
+  /* keys: ask, the request's state and the key to copy */
+  .keycard { background: #1b2634; border: 1px solid #2a3a4e; border-radius: var(--r-lg); padding: var(--s-6); display: grid; gap: var(--s-4); align-content: start; }
+  .keycard .form, .keycard .keyopen, .keystate { display: grid; gap: var(--s-4); }
+  .keycard [hidden] { display: none !important; }
+  .keycard h3 { margin: 0; }
+  .keystate__head { display: flex; align-items: center; gap: var(--s-3); flex-wrap: wrap; }
+  .keycard .pill { height: 26px; font-size: 13px; font-weight: 600; border: 0; }
+  .pill--wait { background: #40371f; color: #f0b357; } .pill--ok { background: #1f3b3a; color: #8bd8ba; }
+  .pill--no { background: #3e2329; color: #f3a1a5; } .pill--canal { background: #223753; color: #8ab9f5; }
+  .pill--beta { background: #33284a; color: #c9a7f5; }
+  .keybox { display: flex; align-items: center; gap: var(--s-4); flex-wrap: wrap; background: #0e151e; border: 1px dashed #8ab9f5;
+            border-radius: 10px; padding: 12px 14px; }
+  .keybox code { font: 600 18px/1.3 "JetBrains Mono", monospace; letter-spacing: .04em; color: #f0f4fa; }
+  .keybox .btn { margin-left: auto; }
+  .keyrec { display: grid; gap: 4px; background: #0e151e; border: 1px solid #2a3a4e; border-radius: 10px; padding: 10px 12px; }
+  .keyrec code { font: 500 13px/1.4 "JetBrains Mono", monospace; color: #b8c6d7; word-break: break-all; }
   @media (max-width: 639px) { #economia .panel { --p-h: 130px; } #personagem .panel { --p-h: 220px; } .steps li { font-size: 16px; } }
 </style>
 </head>
@@ -246,7 +262,7 @@
   <section class="section" id="descarregar" aria-labelledby="descarregar-h">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="descarregar-h">Download do instalador. <span class="muted">Só com o código de acesso.</span></h2>
+        <h2 id="descarregar-h">Download do instalador. <span class="muted">Pede a tua key.</span></h2>
       </div>
       <div class="grid grid--top fill">
         <div class="span-5">
@@ -259,8 +275,32 @@
             <p class="t-small muted" id="dl-meta">DofusCompanionSetup para Windows 10 e 11. O download começa logo.</p>
           </form>
         </div>
-        <div class="shot span-6 start-7">
-          <img src="img/planeador.webp" alt="O Planeador de receitas com quatro receitas, o lucro de cada uma e o lucro do plano" loading="lazy" width="1080" height="680" data-source="client" data-subject="the app's Planner page">
+        <!-- keys (as in the AION 2 Companion): ask with a nickname, the Diogo approves in admin.html, the key shows up here.
+             No login: this browser keeps a random recovery code (localStorage); the server only keeps its SHA-256. -->
+        <div class="span-6 start-7 keycard" id="key">
+          <form class="form" id="key-ask" novalidate data-fix="Escreve o teu nickname.">
+            <h3 class="t-h3">Pedir a key</h3>
+            <p class="muted">A app só abre com uma key. Escreve o teu nickname: o Diogo aprova e a key aparece aqui.</p>
+            <div class="field"><label for="f-nick">Nickname</label>
+              <input id="f-nick" name="nickname" type="text" autocomplete="nickname" maxlength="32" minlength="2" required aria-describedby="f-nick-err">
+              <p class="field__error" id="f-nick-err" hidden>Escreve o teu nickname (2 a 32 letras).</p></div>
+            <div class="btn-row"><button class="btn btn--primary" type="submit">Pedir key</button>
+              <button class="btn btn--secondary" type="button" id="key-open-toggle">Já pedi</button></div>
+            <p class="form__status" role="status" id="key-ask-status"></p>
+            <p class="t-small muted">Sem conta: este browser lembra-se do teu pedido.</p>
+          </form>
+          <form class="keyopen" id="key-open" hidden novalidate>
+            <div class="field"><label for="f-rec">Código de recuperação</label>
+              <input id="f-rec" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+            <div class="btn-row"><button class="btn btn--secondary" type="submit">Abrir o meu pedido</button></div>
+          </form>
+          <div class="keystate" id="key-state" hidden>
+            <div class="keystate__head"><h3 class="t-h3" id="key-nick"></h3><span class="pill" id="key-pill"></span><span class="pill pill--canal" id="key-canal" hidden></span></div>
+            <p class="muted" id="key-text"></p>
+            <div class="keybox" id="key-box" hidden><code id="key-value"></code><button class="btn btn--primary btn--sm" type="button" id="key-copy">Copiar</button></div>
+            <div class="keyrec" id="key-rec"><span class="t-small muted">Código de recuperação (guarda-o para abrires o pedido noutro browser ou PC)</span><code id="key-rec-value"></code></div>
+            <button class="btn btn--secondary btn--sm" type="button" id="key-forget">Fazer outro pedido</button>
+          </div>
         </div>
       </div>
     </div>
@@ -309,6 +349,76 @@
       var mb = (j.size / 1048576).toFixed(1).replace('.', ',');
       document.getElementById('dl-meta').textContent = 'DofusCompanionSetup ' + j.version + ', ' + mb + ' MB, para Windows 10 e 11. O download começa logo.';
     }).catch(function () {});
+  })();
+</script>
+<script>
+  // keys (as in the AION 2 Companion, site/functions/keys): a request with a nickname; this browser keeps a random
+  // recovery code that opens the request again (the server only keeps its SHA-256); the key shows up once approved
+  (function () {
+    var API = 'https://tfnlkgfvnjjpjilbnpmx.supabase.co/functions/v1/keys/', KEEP = 'dc-key-recovery';
+    var $ = function (id) { return document.getElementById(id); };
+    var ask = $('key-ask'), open = $('key-open'), state = $('key-state'), status = $('key-ask-status');
+    function stored() { try { return localStorage.getItem(KEEP); } catch (e) { return null; } }
+    function keep(v) { try { v ? localStorage.setItem(KEEP, v) : localStorage.removeItem(KEEP); } catch (e) {} }
+    function newCode() {
+      var b = crypto.getRandomValues(new Uint8Array(32)), s = '';
+      for (var i = 0; i < b.length; i++) s += String.fromCharCode(b[i]);
+      return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+    function post(path, body) {
+      return fetch(API + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { j._status = r.status; return j; }); });
+    }
+    var TEXT = {
+      pending: ['À espera', 'pill--wait', 'O Diogo ainda não aprovou. Volta mais tarde: esta página mostra a key quando ele aprovar.'],
+      approved: ['Aprovado', 'pill--ok', 'Abre a app e cola a key. Ela fica ligada ao PC onde a ativares pela primeira vez.'],
+      rejected: ['Recusado', 'pill--no', 'O teu pedido foi recusado.'],
+      revoked: ['Revogada', 'pill--no', 'A tua key foi revogada. Fala com o Diogo.']
+    };
+    function show(j, code) {
+      var t = TEXT[j.status] || TEXT.pending;
+      ask.hidden = true; open.hidden = true; state.hidden = false;
+      $('key-nick').textContent = 'Pedido de ' + j.nickname;
+      $('key-pill').textContent = t[0]; $('key-pill').className = 'pill ' + t[1];
+      $('key-text').textContent = t[2];
+      var canal = $('key-canal');
+      canal.hidden = !(j.status === 'approved' && j.canal);
+      canal.textContent = j.canal === 'beta' ? 'Beta' : 'Amigos';
+      canal.className = 'pill ' + (j.canal === 'beta' ? 'pill--beta' : 'pill--canal');
+      $('key-box').hidden = !j.key; $('key-value').textContent = j.key || '';
+      $('key-rec-value').textContent = code;
+      $('key-forget').hidden = !(j.status === 'rejected' || j.status === 'revoked');
+    }
+    function load(code, quiet) {
+      return post('status', { recovery: code }).then(function (j) {
+        if (j._status === 200) { keep(code); show(j, code); return true; }
+        if (j._status === 404) { if (!quiet) status.textContent = 'Não há nenhum pedido com esse código.'; keep(null); }
+        else if (!quiet) status.textContent = 'O servidor das keys não respondeu. Tenta outra vez daqui a pouco.';
+        return false;
+      }).catch(function () { if (!quiet) status.textContent = 'Sem ligação ao servidor das keys. Tenta outra vez.'; return false; });
+    }
+    ask.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var nick = $('f-nick').value.trim();
+      if (nick.length < 2) return;
+      var code = newCode();
+      status.textContent = 'A enviar…';
+      post('request', { nickname: nick, recovery: code }).then(function (j) {
+        if (j._status === 200) { keep(code); status.textContent = ''; show({ nickname: j.nickname, status: 'pending' }, code); }
+        else if (j.error === 'nickname_taken') { status.textContent = 'Esse nickname já tem um pedido. Abre-o com o código de recuperação.'; open.hidden = false; }
+        else if (j.error === 'rate_limited') status.textContent = 'Demasiados pedidos. Espera um bocado e tenta outra vez.';
+        else if (j.error === 'bad_nickname') status.textContent = 'Esse nickname não serve: usa 2 a 32 letras, sem < nem >.';
+        else status.textContent = 'O servidor das keys não respondeu. Tenta outra vez daqui a pouco.';
+      }).catch(function () { status.textContent = 'Sem ligação ao servidor das keys. Tenta outra vez.'; });
+    });
+    $('key-open-toggle').addEventListener('click', function () { open.hidden = !open.hidden; if (!open.hidden) $('f-rec').focus(); });
+    open.addEventListener('submit', function (e) { e.preventDefault(); var c = $('f-rec').value.trim(); if (c) load(c, false); });
+    $('key-copy').addEventListener('click', function () {
+      var b = this; navigator.clipboard.writeText($('key-value').textContent).then(function () { b.textContent = 'Copiada'; setTimeout(function () { b.textContent = 'Copiar'; }, 2000); });
+    });
+    $('key-forget').addEventListener('click', function () { keep(null); state.hidden = true; ask.hidden = false; });
+    var saved = stored();
+    if (saved) load(saved, true);
   })();
 </script>
 <script type="module" src="assets/system.js"></script>

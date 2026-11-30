@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Keys · admin</title>
+<link rel="icon" href="favicon.ico">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Admin of the keys (csharp/docs/design/keys-preview.html, part 2). The admin key stays in this tab only (sessionStorage)
+   and goes only to the keys function, in the X-Admin-Key header. */
+:root{
+  --win:#0d141c; --surface:#111923; --card:#1b2634; --raised:#22303f; --line:#2a3a4e; --soft:#223044;
+  --fg:#f0f4fa; --muted:#b8c6d7; --faint:#8a9bb0; --accent:#8AB9F5; --accentfill:#223753; --good:#8BD8BA; --goodfill:#1F3B3A;
+  --amber:#f0b357; --amberfill:#40371F; --bad:#F3A1A5; --badfill:#3e2329; --beta:#c9a7f5; --betafill:#33284a; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#070b10;color:var(--fg);font:14px/1.45 Inter,"Segoe UI",system-ui,sans-serif;padding:24px 16px 48px}
+.wrap{max-width:1100px;margin:0 auto;display:grid;gap:14px}
+[hidden]{display:none!important}
+h1{font-size:22px;margin:0}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{border:0;padding:6px 12px;color:var(--muted);background:var(--card);font:inherit;cursor:pointer}
+.seg button.on{background:var(--accentfill);color:var(--accent)}
+.chan{display:flex;gap:10px;margin-left:auto}
+.chan div{background:var(--card);border-radius:8px;padding:6px 12px;display:flex;gap:8px;align-items:baseline}
+.chan b{font:600 14px "JetBrains Mono",monospace}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{font-size:11px;color:var(--faint);text-transform:uppercase;letter-spacing:.05em;text-align:left;padding:9px;border-bottom:1px solid var(--line);font-weight:500}
+td{padding:9px;border-bottom:1px solid var(--soft);white-space:nowrap;vertical-align:middle}
+tr:last-child td{border-bottom:0}
+.empty{padding:22px;color:var(--faint);text-align:center}
+.btn{background:var(--raised);border:1px solid var(--line);color:var(--fg);border-radius:6px;padding:5px 12px;font:500 13px Inter,sans-serif;cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:var(--accent)}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:#0d141c;font-weight:600}
+.btn.good{background:var(--goodfill);border-color:#2d5a52;color:var(--good)}
+.btn.bad{background:transparent;border-color:#5a3540;color:var(--bad)}
+.btn:disabled{opacity:.5;cursor:default}
+.acts{display:flex;gap:6px}
+.pill{font-size:12px;padding:1px 9px;border-radius:999px;display:inline-block}
+.pill.beta{background:var(--betafill);color:var(--beta)} .pill.amigos{background:var(--accentfill);color:var(--accent)}
+.pill.on{background:var(--goodfill);color:var(--good)} .pill.off{background:var(--badfill);color:var(--bad)} .pill.wait{background:var(--amberfill);color:var(--amber)}
+.ipwarn{color:var(--amber);font-size:12px}
+.faint{color:var(--faint)}
+.login{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;display:grid;gap:10px;max-width:460px}
+input{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px 10px;color:var(--fg);font:13px "JetBrains Mono",monospace;width:100%}
+.msg{font-size:13px;color:var(--amber);min-height:18px}
+.small{font-size:12.5px;color:var(--faint)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <form class="login" id="login">
+    <h1>Keys · admin</h1>
+    <p class="small">Cola a tua DOFUS_ADMIN_KEY. Fica só neste separador e só vai para o servidor das keys.</p>
+    <input id="admin-key" type="password" autocomplete="off" spellcheck="false" placeholder="DOFUS_ADMIN_KEY">
+    <div><button class="btn pri" type="submit">Entrar</button></div>
+    <p class="msg" id="login-msg"></p>
+  </form>
+
+  <div id="main" hidden>
+    <div class="bar">
+      <h1>Keys</h1>
+      <span class="seg" id="tabs">
+        <button type="button" data-tab="pending" class="on">À espera</button>
+        <button type="button" data-tab="approved">Aprovadas</button>
+        <button type="button" data-tab="closed">Recusadas e revogadas</button>
+      </span>
+      <div class="chan"><div><span class="pill beta">Beta</span><b id="v-beta">…</b></div><div><span class="pill amigos">Amigos</span><b id="v-amigos">…</b></div></div>
+    </div>
+    <p class="msg" id="msg"></p>
+    <div class="panel"><table id="table"></table></div>
+    <p class="small">A versão de cada canal muda-se com o Claude ("põe a 0.42.0 nos beta"). Revogar corta a App em até 5 minutos, com internet. Libertar o PC deixa a mesma key ser ativada noutro PC.</p>
+    <div><button class="btn" type="button" id="logout">Sair</button></div>
+  </div>
+</div>
+<script>
+(function () {
+  var API = 'https://tfnlkgfvnjjpjilbnpmx.supabase.co/functions/v1/keys/admin/', KEEP = 'dc-admin-key';
+  var $ = function (id) { return document.getElementById(id); };
+  var key = null, rows = [], tab = 'pending';
+  try { key = sessionStorage.getItem(KEEP); } catch (e) {}
+
+  function call(action, body) {
+    return fetch(API + action, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Admin-Key': key }, body: JSON.stringify(body || {}) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) { var e = new Error(j.error || String(r.status)); e.status = r.status; throw e; } return j; }); });
+  }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function when(iso) {
+    if (!iso) return '<span class="faint">—</span>';
+    var d = new Date(iso), s = (Date.now() - d) / 1000;
+    if (s < 3600) return 'há ' + Math.max(1, Math.round(s / 60)) + ' min';
+    if (s < 86400) return 'há ' + Math.round(s / 3600) + ' h';
+    if (s < 30 * 86400) return 'há ' + Math.round(s / 86400) + ' dias';
+    return d.toLocaleDateString('pt-PT');
+  }
+  function stamp(iso) { var d = new Date(iso); return d.toLocaleDateString('pt-PT', { day: '2-digit', month: '2-digit' }) + ' ' + d.toLocaleTimeString('pt-PT', { hour: '2-digit', minute: '2-digit' }); }
+  function canalPill(c) { return c ? '<span class="pill ' + c + '">' + (c === 'beta' ? 'Beta' : 'Amigos') + '</span>' : ''; }
+  function chooser(id, c) {
+    return '<span class="seg" data-canal-for="' + id + '"><button type="button" data-canal="beta"' + (c === 'beta' ? ' class="on"' : '') + '>Beta</button>' +
+           '<button type="button" data-canal="amigos"' + (c !== 'beta' ? ' class="on"' : '') + '>Amigos</button></span>';
+  }
+  function draw() {
+    var t = $('table'), list = rows.filter(function (r) {
+      return tab === 'pending' ? r.status === 'pending' : tab === 'approved' ? r.status === 'approved' : (r.status === 'rejected' || r.status === 'revoked');
+    });
+    document.querySelectorAll('#tabs button').forEach(function (b) {
+      var n = rows.filter(function (r) { return b.dataset.tab === 'pending' ? r.status === 'pending' : b.dataset.tab === 'approved' ? r.status === 'approved' : (r.status === 'rejected' || r.status === 'revoked'); }).length;
+      b.textContent = { pending: 'À espera', approved: 'Aprovadas', closed: 'Recusadas e revogadas' }[b.dataset.tab] + ' (' + n + ')';
+      b.className = b.dataset.tab === tab ? 'on' : '';
+    });
+    if (!list.length) { t.innerHTML = '<tr><td class="empty">Nada aqui.</td></tr>'; return; }
+    var warn = function (r) { return r.same_ip && r.same_ip.length ? '<span class="ipwarn">⚠ mesmo IP que ' + r.same_ip.map(esc).join(', ') + '</span>' : '<span class="faint">—</span>'; };
+    if (tab === 'pending') {
+      t.innerHTML = '<thead><tr><th>Nickname</th><th>Pedido</th><th>Aviso</th><th>Aprovar com o canal</th><th></th></tr></thead><tbody>' +
+        list.map(function (r) {
+          return '<tr><td><b>' + esc(r.nickname) + '</b></td><td>' + stamp(r.created_at) + '</td><td>' + warn(r) + '</td><td>' + chooser(r.id, 'amigos') +
+                 '</td><td><div class="acts"><button class="btn good" data-act="approve" data-id="' + r.id + '">Aprovar</button>' +
+                 '<button class="btn bad" data-act="reject" data-id="' + r.id + '">Recusar</button></div></td></tr>';
+        }).join('') + '</tbody>';
+    } else if (tab === 'approved') {
+      t.innerHTML = '<thead><tr><th>Nickname</th><th>Canal</th><th>PC ligado</th><th>Última validação</th><th>Aviso</th><th></th></tr></thead><tbody>' +
+        list.map(function (r) {
+          return '<tr><td><b>' + esc(r.nickname) + '</b></td><td>' + chooser(r.id, r.canal) + '</td><td>' + (r.bound ? 'Sim' : '<span class="faint">Ainda não</span>') +
+                 '</td><td>' + when(r.last_seen) + '</td><td>' + warn(r) + '</td><td><div class="acts">' +
+                 (r.bound ? '<button class="btn" data-act="release" data-id="' + r.id + '">Libertar PC</button>' : '') +
+                 '<button class="btn bad" data-act="revoke" data-id="' + r.id + '">Revogar</button></div></td></tr>';
+        }).join('') + '</tbody>';
+    } else {
+      t.innerHTML = '<thead><tr><th>Nickname</th><th>Canal</th><th>Pedido</th><th>Última validação</th><th>Estado</th></tr></thead><tbody>' +
+        list.map(function (r) {
+          return '<tr><td>' + esc(r.nickname) + '</td><td>' + canalPill(r.canal) + '</td><td>' + stamp(r.created_at) + '</td><td>' + when(r.last_seen) +
+                 '</td><td><span class="pill off">' + (r.status === 'revoked' ? 'Revogada' : 'Recusado') + '</span></td></tr>';
+        }).join('') + '</tbody>';
+    }
+  }
+  function refresh() {
+    return call('list').then(function (j) { rows = j; $('msg').textContent = ''; draw(); }).catch(fail);
+  }
+  function fail(e) {
+    if (e.status === 401) { logout('A key de admin não está certa.'); return; }
+    $('msg').textContent = 'O servidor das keys não respondeu (' + e.message + '). Tenta outra vez.';
+  }
+  function enter() {
+    $('login').hidden = true; $('main').hidden = false;
+    refresh();
+    call('channels').then(function (c) { $('v-beta').textContent = c.beta || '—'; $('v-amigos').textContent = c.amigos || '—'; })
+      .catch(function () { $('v-beta').textContent = $('v-amigos').textContent = '?'; });
+  }
+  function logout(why) {
+    key = null; try { sessionStorage.removeItem(KEEP); } catch (e) {}
+    $('main').hidden = true; $('login').hidden = false; $('login-msg').textContent = why || '';
+  }
+  $('login').addEventListener('submit', function (e) {
+    e.preventDefault();
+    key = $('admin-key').value.trim(); $('admin-key').value = '';
+    if (!key) return;
+    try { sessionStorage.setItem(KEEP, key); } catch (e2) {}
+    enter();
+  });
+  $('logout').addEventListener('click', function () { logout(''); });
+  $('tabs').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { tab = b.dataset.tab; draw(); } });
+  $('table').addEventListener('click', function (e) {
+    var seg = e.target.closest('[data-canal-for]'), b = e.target.closest('button');
+    if (!b) return;
+    if (seg && b.dataset.canal) {
+      seg.querySelectorAll('button').forEach(function (x) { x.className = x === b ? 'on' : ''; });
+      var row = rows.find(function (r) { return r.id === seg.dataset.canalFor; });
+      if (row && row.status === 'approved' && row.canal !== b.dataset.canal) {
+        call('channel', { id: row.id, canal: b.dataset.canal }).then(refresh).catch(fail);
+      }
+      return;
+    }
+    var act = b.dataset.act, id = b.dataset.id, r = rows.find(function (x) { return x.id === id; });
+    if (!act || !r) return;
+    var ask = { reject: 'Recusar o pedido de ' + r.nickname + '?', revoke: 'Revogar a key de ' + r.nickname + '? A App dele fecha em até 5 minutos.',
+                release: 'Libertar o PC de ' + r.nickname + '? A mesma key passa a poder ser ativada noutro PC.' }[act];
+    if (ask && !confirm(ask)) return;
+    var body = { id: id };
+    if (act === 'approve') {
+      var on = document.querySelector('[data-canal-for="' + id + '"] button.on');
+      body.canal = on ? on.dataset.canal : 'amigos';
+    }
+    b.disabled = true;
+    call(act, body).then(refresh).catch(fail);
+  });
+  if (key) enter();
+})();
+</script>
+</body>
+</html>

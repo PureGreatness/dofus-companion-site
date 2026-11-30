@@ -298,6 +298,11 @@
             <div class="keystate__head"><h3 class="t-h3" id="key-nick"></h3><span class="pill" id="key-pill"></span><span class="pill pill--canal" id="key-canal" hidden></span></div>
             <p class="muted" id="key-text"></p>
             <div class="keybox" id="key-box" hidden><code id="key-value"></code><button class="btn btn--primary btn--sm" type="button" id="key-copy">Copiar</button></div>
+            <!-- the setup of the key's channel (a beta tester gets the beta version, without the access code) -->
+            <form id="key-dl" method="post" action="https://tfnlkgfvnjjpjilbnpmx.supabase.co/functions/v1/keys/download" hidden>
+              <input type="hidden" name="recovery" id="key-dl-rec">
+              <button class="btn btn--secondary" type="submit" id="key-dl-btn">Descarregar a tua versão</button>
+            </form>
             <div class="keyrec" id="key-rec"><span class="t-small muted">Código de recuperação (guarda-o para abrires o pedido noutro browser ou PC)</span><code id="key-rec-value"></code></div>
             <button class="btn btn--secondary btn--sm" type="button" id="key-forget">Fazer outro pedido</button>
           </div>
@@ -386,6 +391,8 @@
       canal.textContent = j.canal === 'beta' ? 'Beta' : 'Amigos';
       canal.className = 'pill ' + (j.canal === 'beta' ? 'pill--beta' : 'pill--canal');
       $('key-box').hidden = !j.key; $('key-value').textContent = j.key || '';
+      $('key-dl').hidden = !(j.key && j.version); $('key-dl-rec').value = code;
+      $('key-dl-btn').textContent = j.canal === 'beta' ? 'Descarregar a versão beta (' + j.version + ')' : 'Descarregar a tua versão (' + j.version + ')';
       $('key-rec-value').textContent = code;
       $('key-forget').hidden = !(j.status === 'rejected' || j.status === 'revoked');
     }
@@ -419,6 +426,14 @@
     $('key-forget').addEventListener('click', function () { keep(null); state.hidden = true; ask.hidden = false; });
     var saved = stored();
     if (saved) load(saved, true);
+    // the keys function sends a failed download back with ?chave=…
+    var why = new URLSearchParams(location.search).get('chave');
+    if (why) {
+      status.textContent = { 'sem-acesso': 'Esse pedido não tem uma key aprovada.', 'sem-versao': 'Ainda não há versão para o teu canal. Tenta mais tarde.' }[why]
+        || 'O download falhou. Tenta outra vez daqui a pouco.';
+      if (saved) setTimeout(function () { $('key-text').textContent = status.textContent; }, 1500);
+      history.replaceState(null, '', location.pathname + '#descarregar');
+    }
   })();
 </script>
 <script type="module" src="assets/system.js"></script>

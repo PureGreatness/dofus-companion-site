@@ -386,12 +386,22 @@
       $('key-nick').textContent = 'Pedido de ' + j.nickname;
       $('key-pill').textContent = t[0]; $('key-pill').className = 'pill ' + t[1];
       $('key-text').textContent = t[2];
+      // a key with an end: "Válida até 31/12/2026"; once it ended, the app no longer opens until the key is extended
+      if (j.status === 'approved' && j.expires_at) {
+        var end = new Date(j.expires_at).toLocaleDateString('pt-PT');
+        if (j.expired) {
+          $('key-pill').textContent = 'Expirada'; $('key-pill').className = 'pill pill--no';
+          $('key-text').textContent = 'A tua key expirou a ' + end + '. A app não abre até ela ser prolongada: pede uma renovação.';
+        } else {
+          $('key-text').textContent = t[2] + ' Válida até ' + end + '.';
+        }
+      }
       var canal = $('key-canal');
       canal.hidden = !(j.status === 'approved' && j.canal);
       canal.textContent = j.canal === 'beta' ? 'Beta' : 'Amigos';
       canal.className = 'pill ' + (j.canal === 'beta' ? 'pill--beta' : 'pill--canal');
       $('key-box').hidden = !j.key; $('key-value').textContent = j.key || '';
-      $('key-dl').hidden = !(j.key && j.version); $('key-dl-rec').value = code;
+      $('key-dl').hidden = !(j.key && j.version) || !!j.expired; $('key-dl-rec').value = code;
       $('key-dl-btn').textContent = j.canal === 'beta' ? 'Descarregar a versão beta (' + j.version + ')' : 'Descarregar a tua versão (' + j.version + ')';
       $('key-rec-value').textContent = code;
       $('key-forget').hidden = !(j.status === 'rejected' || j.status === 'revoked');
@@ -429,7 +439,7 @@
     // the keys function sends a failed download back with ?chave=…
     var why = new URLSearchParams(location.search).get('chave');
     if (why) {
-      status.textContent = { 'sem-acesso': 'Esse pedido não tem uma key aprovada.', 'sem-versao': 'Ainda não há versão para o teu canal. Tenta mais tarde.' }[why]
+      status.textContent = { 'sem-acesso': 'Esse pedido não tem uma key aprovada.', 'sem-versao': 'Ainda não há versão para o teu canal. Tenta mais tarde.', 'expirada': 'A tua key expirou: pede uma renovação.' }[why]
         || 'O download falhou. Tenta outra vez daqui a pouco.';
       if (saved) setTimeout(function () { $('key-text').textContent = status.textContent; }, 1500);
       history.replaceState(null, '', location.pathname + '#descarregar');

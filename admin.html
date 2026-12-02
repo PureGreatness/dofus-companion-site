@@ -77,7 +77,7 @@ input{background:var(--card);border:1px solid var(--line);border-radius:6px;padd
     </div>
     <p class="msg" id="msg"></p>
     <div class="panel"><table id="table"></table></div>
-    <p class="small">A versão de cada canal muda-se com o Claude ("põe a 0.42.0 nos beta"). Ao aprovar escolhes os dias da key (vazio = sem fim); quando acaba, a App do amigo deixa de abrir até a prolongares. Revogar corta a App em até 5 minutos, com internet. Libertar o PC deixa a mesma key ser ativada noutro PC.</p>
+    <p class="small">A versão de cada canal muda-se com o Claude ("põe a 0.42.0 nos beta"). Ao aprovar escolhes os dias da key (vazio = sem fim); quando acaba, a App do amigo deixa de abrir até a prolongares. Revogar corta a App em até 5 minutos com internet (sem internet, até 24 h). Libertar o PC deixa a mesma key ser ativada noutro PC.</p>
     <div><button class="btn" type="button" id="logout">Sair</button></div>
   </div>
 </div>
@@ -190,7 +190,7 @@ input{background:var(--card);border:1px solid var(--line);border-radius:6px;padd
     }
     var act = b.dataset.act, id = b.dataset.id, r = rows.find(function (x) { return x.id === id; });
     if (!act || !r) return;
-    var ask = { reject: 'Recusar o pedido de ' + r.nickname + '?', revoke: 'Revogar a key de ' + r.nickname + '? A App dele fecha em até 5 minutos.',
+    var ask = { reject: 'Recusar o pedido de ' + r.nickname + '?', revoke: 'Revogar a key de ' + r.nickname + '? A App dele fecha em até 5 minutos com internet (sem internet, até 24 h).',
                 release: 'Libertar o PC de ' + r.nickname + '? A mesma key passa a poder ser ativada noutro PC.' }[act];
     if (ask && !confirm(ask)) return;
     var body = { id: id };

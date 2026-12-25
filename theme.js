@@ -3,7 +3,7 @@
   const root = document.documentElement;
   const key = 'dc-theme';
   const valid = value => ['light', 'dark', 'auto'].includes(value);
-  const fallback = root.dataset.themeDefault === 'dark' ? 'dark' : 'auto';
+  const fallback = 'auto';
   const system = matchMedia('(prefers-color-scheme: dark)');
   const labels = { light: 'Claro', dark: 'Escuro', auto: 'Automático' };
   let mode = fallback;

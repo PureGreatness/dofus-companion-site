@@ -62,7 +62,6 @@
         if (data.key) { $('key-value').textContent = data.key; $('key-box').hidden = false; }
         if (data.key && data.version) { $('key-dl').hidden = false; $('key-dl-btn').textContent = `Descarregar v${data.version}`; }
         else message += ' O download desta versão ainda não está disponível.';
-        if (data.expires_at && Number.isFinite(Date.parse(data.expires_at))) message += ` Válida até ${new Date(data.expires_at).toLocaleDateString('pt-PT')}.`;
       }
       if (data.canal === 'beta' || data.canal === 'amigos') { $('key-canal').textContent = data.canal === 'beta' ? 'Beta' : 'Amigos'; $('key-canal').hidden = false; }
     } else if (data.status === 'rejected') { label = 'Pedido recusado'; message = 'Este pedido não foi aprovado. Podes contactar quem te convidou.'; }

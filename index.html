@@ -1,453 +1,204 @@
 <!doctype html>
-<html lang="pt-PT" data-type="software" data-radius="soft" data-ground="sky" data-buttons="pill" data-motion>
+<html lang="pt-PT">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="noindex, nofollow">
-<title>Dofus Companion: mercado, profissões, Almanax e missões para Dofus Unity</title>
-<meta name="description" content="Lê o que o Dofus Unity te mostra e diz o que compensa: flips no mercado, receitas, subir profissões, o Almanax e o caminho das missões. Para Windows, só para amigos.">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Dofus Companion: mercado, profissões, Almanax e missões para Dofus Unity">
-<meta property="og:description" content="Flips, receitas, profissões, Almanax e missões do Dofus Unity, lidos enquanto jogas.">
-<meta property="og:image" content="share.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="favicon.ico">
-<meta name="theme-color" content="#111923">
-<!-- <link rel="canonical" href="https://puregreatness.github.io/dofus-companion-site/"> -->
-<meta name="site-kind" content="software">
-<meta name="page-type" content="software">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&family=JetBrains+Mono:wght@400..500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/system.css">
-<link rel="stylesheet" href="assets/ui/cards.css">
-<link rel="stylesheet" href="assets/motion/motion.css">
-<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
-<link rel="stylesheet" href="assets/layout/layout.css">
-<link rel="stylesheet" href="assets/icons/icon.css">
-<style>
-:root {
-  --p-bg: #111923; --p-surface: #1b2634; --p-ink: #f0f4fa; --p-muted: #b8c6d7;
-  --p-accent: #8ab9f5; --p-accent-ink: #111923; --p-action: #8ab9f5; --p-action-ink: #111923;
-  --p-inv-bg: #f0f4fa; --p-inv-surface: #dee3e9; --p-inv-ink: #111923; --p-inv-muted: #5c636d;
-  --p-inv-accent: #111923; --p-inv-accent-ink: #f0f4fa; --p-inv-action: #111923; --p-inv-action-ink: #f0f4fa;
-  --font-display: "Manrope", system-ui, sans-serif;
-  --font-text: "Manrope", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-  --display-weight: 500;
-  --display-tracking: -0.035em;
-  --display-tracking-xl: -0.045em;
-  --ly-scale: 0.97;
-}
-</style>
-<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
-<script src="assets/backgrounds/backgrounds.js"></script>
-<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
-<link rel="modulepreload" href="assets/moments/moments.js">
-<link rel="modulepreload" href="assets/moments/lib.js">
-<link rel="modulepreload" href="assets/moments/counter-rolls/moment.js">
-<!-- page CSS: only inside the visuals (the hero's window and its small card) and one --p-h per card group -->
-<style>
-  .nav__logo img { width: 28px; height: 28px; border-radius: 7px; }
-  .hero__art > .ly-piece--main { border-radius: 12px; overflow: hidden; border: 1px solid rgb(255 255 255 / .12); background: #111923; }
-  .hero__art > .ly-piece--main { height: calc(100% - var(--s-8) + var(--ly-cut)); }
-  .hero__art > .ly-piece--main img { display: block; width: 1000px; max-width: none; height: auto; }
-  @media (max-width: 1023px) { .hero__art > .ly-piece--main img { width: 760px; } }
-  #descarregar .shot { border-radius: var(--r-lg); overflow: hidden; border: 1px solid rgb(255 255 255 / .12); }
-  #descarregar .shot img { display: block; width: 100%; height: auto; }
-  .flip-card { left: var(--s-6); bottom: var(--s-6); width: 300px; padding: 16px 18px; border-radius: 12px;
-               background: #1b2634; color: #f0f4fa; border: 1px solid #35485e; font: 400 14px/1.45 var(--font-text); }
-  .flip-card__row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
-  .flip-card h3 { margin: 0; font: 500 15px/1.3 var(--font-text); letter-spacing: 0; }
-  .flip-card__chip { display: inline-flex; align-items: center; height: 22px; padding: 0 9px; border-radius: 99px;
-                     background: #17332c; color: #8bd8ba; font-size: 13px; font-weight: 500; white-space: nowrap; }
-  .flip-card__line { display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; border-top: 1px solid #273648; color: #b8c6d7; }
-  .flip-card__line b { color: #f0f4fa; font-weight: 500; font-variant-numeric: tabular-nums; }
-  .flip-card__line--win b { color: #8bd8ba; }
-  #economia .panel { --p-h: 230px; background: #0e151e; }
-  #personagem .panel { --p-h: 300px; background: #0e151e; }
-  .hero__art { --ground-bg: #22344d; }
-  #economia .panel img, #personagem .panel img { object-position: 0 0; }
-  .overlay-card { right: 0; bottom: 0; width: 300px; border-radius: 12px; overflow: hidden; border: 1px solid #35485e;
-                  box-shadow: 0 24px 60px rgb(0 0 0 / .5); }
-  .overlay-card img, .ov-stack img { display: block; width: 100%; height: auto; }
-  .ov-stack { position: relative; min-height: 440px; }
-  .ov-stack > div { position: absolute; border-radius: 12px; overflow: hidden; border: 1px solid #35485e; box-shadow: 0 24px 60px rgb(0 0 0 / .45); }
-  .ov-stack .ov-a { left: 0; top: 0; width: 31%; }
-  .ov-stack .ov-b { left: 67%; top: 4%; width: 33%; }
-  .ov-stack .ov-c { left: 34%; top: 10%; width: 30%; }
-  .ov-list { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--s-5); font-size: 18px; line-height: 1.55; color: var(--muted); }
-  .ov-list b { color: var(--ink); font-weight: 600; }
-  @media (max-width: 639px) { .ov-stack { min-height: 420px; } .overlay-card { width: 200px; } }
-  .steps { margin: 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: var(--s-7); }
-  .steps li { counter-increment: s; display: grid; grid-template-columns: 40px 1fr; gap: var(--s-4); font-size: 20px; line-height: 1.6; }
-  .steps li::before { content: counter(s); display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
-                      background: var(--surface); color: var(--accent); font-weight: 500; }
-  #instalar .stats { grid-template-columns: minmax(0, 1fr); gap: var(--s-7); align-content: start; }
-  /* keys: ask, the request's state and the key to copy */
-  .keycard { background: #1b2634; border: 1px solid #2a3a4e; border-radius: var(--r-lg); padding: var(--s-6); display: grid; gap: var(--s-4); align-content: start; }
-  .keycard .form, .keycard .keyopen, .keystate { display: grid; gap: var(--s-4); }
-  .keycard [hidden] { display: none !important; }
-  .keycard h3 { margin: 0; }
-  .keystate__head { display: flex; align-items: center; gap: var(--s-3); flex-wrap: wrap; }
-  .keycard .pill { height: 26px; font-size: 13px; font-weight: 600; border: 0; }
-  .pill--wait { background: #40371f; color: #f0b357; } .pill--ok { background: #1f3b3a; color: #8bd8ba; }
-  .pill--no { background: #3e2329; color: #f3a1a5; } .pill--canal { background: #223753; color: #8ab9f5; }
-  .pill--beta { background: #33284a; color: #c9a7f5; }
-  .keybox { display: flex; align-items: center; gap: var(--s-4); flex-wrap: wrap; background: #0e151e; border: 1px dashed #8ab9f5;
-            border-radius: 10px; padding: 12px 14px; }
-  .keybox code { font: 600 18px/1.3 "JetBrains Mono", monospace; letter-spacing: .04em; color: #f0f4fa; }
-  .keybox .btn { margin-left: auto; }
-  .keyrec { display: grid; gap: 4px; background: #0e151e; border: 1px solid #2a3a4e; border-radius: 10px; padding: 10px 12px; }
-  .keyrec code { font: 500 13px/1.4 "JetBrains Mono", monospace; color: #b8c6d7; word-break: break-all; }
-  @media (max-width: 639px) { #economia .panel { --p-h: 130px; } #personagem .panel { --p-h: 220px; } .steps li { font-size: 16px; } }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f7f9f6">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Dofus Companion — mais jogo, menos contas de cabeça</title>
+  <meta name="description" content="Mercado, receitas, profissões, Almanax e missões do Dofus Unity. Uma app para Windows, feita por um jogador para jogadores.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Dofus Companion — mais jogo, menos contas de cabeça">
+  <meta property="og:description" content="O mercado, as receitas e o teu próximo objetivo, organizados enquanto jogas.">
+  <meta property="og:image" content="https://puregreatness.github.io/dofus-companion-site/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://puregreatness.github.io/dofus-companion-site/">
+  <link rel="icon" href="favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;650;700&family=Work+Sans:wght@400;450;500;600;650&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="site.js" defer></script>
+  <script src="access.js" defer></script>
 </head>
 <body>
-<!-- type: software (a Windows app for Dofus Unity players)
-     deal: hero collage, nav nav-centre, close close-type (close-word re-dealt: the name does not fit across the wrap), footer footer-dark, rhythm space, buttons pill,
-     mark stack (replaced by the client's own logo), grounds none dealt (the hero's lit frame on data-ground sky),
-     palette: the client's own app colours (start.mjs brand), type manrope
-     moments: counter-rolls in #instalar -->
-<header class="nav nav--centre">
-  <div class="wrap nav__bar">
-    <a class="skip-link" href="#top">Saltar para o conteúdo</a>
-    <a class="nav__logo" href="#top"><img src="logo.png" alt="" width="28" height="28">Dofus Companion</a>
-    <nav class="nav__links" aria-label="Principal">
-      <div class="nav__item">
-        <a class="nav__link" href="#economia">Funções <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <div class="nav__menu">
-          <div class="wrap grid">
-            <div class="menu-col span-4">
-              <p class="t-label">Economia</p>
-              <a href="#economia">Flips no mercado<span>Os itens com mais lucro</span></a>
-              <a href="#economia">Planeador de receitas<span>Várias receitas, uma lista de compras</span></a>
-              <a href="#economia">Subir profissão<span>A rota até ao nível que queres</span></a>
-              <a href="#economia">Lucros e kamas<span>O que entrou e saiu, por dia</span></a>
-            </div>
-            <div class="menu-col span-4">
-              <p class="t-label">Personagem</p>
-              <a href="#personagem">Almanax<span>Os dias que compensam</span></a>
-              <a href="#personagem">Guia de missões<span>O que falta e para onde ir</span></a>
-            </div>
-            <div class="menu-col span-4">
-              <p class="t-label">Por cima do jogo</p>
-              <a href="#overlays">Overlays<span>Pop-up, cartões e listas</span></a>
-              <a href="#overlays">Editar overlays<span>Arrasta e alinha com Alt+E</span></a>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="nav__item"><a class="nav__link" href="#instalar">Instalação</a></div>
-      <div class="nav__item"><a class="nav__link" href="#descarregar">Download</a></div>
+  <svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V12m6 8V8m6 12V4m5 16H2"/></symbol>
+    <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6m-5 0v7L4 20h16l-6-10V3M7 15h10"/></symbol>
+    <symbol id="i-hammer" viewBox="0 0 24 24"><path d="m13 3 8 8-4 4-8-8 4-4Zm-1 7L3 19l2 2 9-9"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><path d="M4 5h16v16H4zM8 3v4m8-4v4M4 11h16m-11 4h2m4 0h1"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Zm6-3v15m6-12v15"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="11" cy="13" r="8"/><circle cx="11" cy="13" r="4"/><path d="m11 13 9-9m-4 0h4v4"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M4 7h16v14H4V7Zm0 0V4h13v3m-2 5h6v5h-6z"/></symbol>
+    <symbol id="i-windows" viewBox="0 0 24 24"><path d="m3 5 8-1v8H3V5Zm10-1 8-1v9h-8V4ZM3 14h8v8l-8-1v-7Zm10 0h8v9l-8-1v-8Z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8l10-5ZM2 12l10 5 10-5M2 16l10 5 10-5"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#conteudo">Saltar para o conteúdo</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Dofus Companion, início"><img src="logo.png" width="40" height="40" alt=""><span>Dofus Companion</span></a>
+      <nav class="desktop-nav" aria-label="Principal">
+        <a href="#funcoes">Funções</a><a href="#instalar">Como funciona</a><a href="#duvidas">Dúvidas</a>
+      </nav>
+      <a class="button button-primary header-download" href="#descarregar"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Descarregar</a>
+      <button class="menu-toggle icon-button" type="button" aria-label="Abrir menu" aria-controls="mobile-nav" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
+    </div>
+    <nav id="mobile-nav" class="mobile-nav container" aria-label="Navegação móvel" hidden>
+      <a href="#funcoes">Explorar as funções</a><a href="#overlays">Overlays no jogo</a><a href="#instalar">Como instalar</a><a href="#duvidas">Dúvidas</a><a href="#descarregar">Download e acesso</a>
     </nav>
-    <div class="nav__actions">
-      <a class="btn btn--primary" href="#descarregar">Descarregar a app</a>
-    </div>
-    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
-      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-    </button>
-  </div>
-</header>
+  </header>
 
-<main id="top">
-  <section class="hero hero--collage" data-enter aria-labelledby="hero-h">
-    <div class="wrap"><div class="hero-text grid hero__grid">
-      <div class="hero__text span-5">
-        <h1 id="hero-h">App companion para jogadores de Dofus Unity</h1>
-        <p class="hero__lead">Mercado, profissões, Almanax e missões: lê o que o jogo te mostra e diz que flips fazer, que receitas fabricar, que oferenda compensa e para onde ir. Para Windows.</p>
-        <div class="btn-row"><a class="btn btn--primary" href="#descarregar">Descarregar a app<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#economia">Ver as funções</a></div>
-        <p class="hero__proof">Só lê o tráfego do jogo e nunca lhe envia nada.</p>
+  <main id="conteudo">
+    <section class="hero container" id="top" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <span class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg>Para jogadores de Dofus Unity</span>
+        <h1 id="hero-title">Mais jogo.<br><span>Menos contas<br class="desktop-break"> de cabeça.</span></h1>
+        <p class="hero-description">Mercado, receitas, profissões e missões. O teu próximo passo, organizado enquanto jogas.</p>
+        <div class="hero-actions"><a class="button button-primary" href="#descarregar"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Descarregar para Windows</a><a class="text-link" href="#funcoes">Explorar a app</a></div>
+        <p class="hero-platform"><svg class="icon" aria-hidden="true"><use href="#i-windows"/></svg>Windows 10 e 11 <span aria-hidden="true">·</span> Acesso por convite</p>
       </div>
-      <div class="hero__art span-6 start-7" role="img" aria-label="O Almanax do Dofus Companion com os próximos dias, e a lista de compras das oferendas por cima">
-        <div class="ly-piece ly-piece--main" aria-hidden="true"><img src="img/almanax.webp" alt="" width="1080" height="680" fetchpriority="high"></div>
-        <div class="ly-piece overlay-card" aria-hidden="true"><img src="img/lista-almanax.webp" alt="" width="340" height="310"></div>
+      <div class="hero-visual">
+        <div class="hero-orbit" aria-hidden="true"></div>
+        <a class="product-frame hero-frame" href="img/almanax.webp" data-zoom data-caption="Almanax: as oferendas, os bónus e os custos dos próximos dias." aria-label="Ver a captura do Almanax em tamanho maior"><img src="img/almanax.webp" width="1080" height="680" fetchpriority="high" alt="Almanax do Dofus Companion com o calendário de oferendas e a comparação dos custos."></a>
+        <div class="hero-note"><span class="note-icon"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><p>O que compensa,<br><strong>à primeira vista.</strong></p></div>
       </div>
-    </div></div>
-  </section>
+    </section>
 
-  <section class="section" id="economia" aria-labelledby="economia-h" style="--hm: 2">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="economia-h">Economia no Dofus Unity. <span class="muted">Do mercado à bancada.</span></h2>
+    <section class="features section container" id="funcoes" aria-labelledby="features-title">
+      <span class="anchor-target" id="economia"></span><span class="anchor-target" id="personagem"></span>
+      <div class="section-heading centered"><span class="overline">O teu companion, na prática</span><h2 id="features-title">Uma app. O teu jogo<br class="mobile-break"> mais organizado.</h2><p>Abre o jogo. Consulta o que te interessa. Vê os dados com mais clareza.</p></div>
+      <nav class="feature-tabs tab-list" data-tabs="features" aria-label="Explorar funções">
+        <a href="#feature-mercado" data-tab="mercado"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg>Mercado</a>
+        <a href="#feature-receitas" data-tab="receitas"><svg class="icon" aria-hidden="true"><use href="#i-flask"/></svg>Receitas</a>
+        <a href="#feature-profissoes" data-tab="profissoes"><svg class="icon" aria-hidden="true"><use href="#i-hammer"/></svg>Profissões</a>
+        <a href="#feature-lucros" data-tab="lucros"><svg class="icon" aria-hidden="true"><use href="#i-wallet"/></svg>Lucros</a>
+        <a href="#feature-almanax" data-tab="almanax"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>Almanax</a>
+        <a href="#feature-missoes" data-tab="missoes"><svg class="icon" aria-hidden="true"><use href="#i-map"/></svg>Missões</a>
+      </nav>
+      <div class="feature-panels">
+        <article class="feature-panel" id="feature-mercado" data-panel-group="features" data-panel="mercado">
+          <a class="product-frame feature-image" href="img/oportunidades.webp" data-zoom data-caption="Mercado: comparação de lotes, custos e lucro estimado." aria-label="Ampliar a captura do Mercado"><img src="img/oportunidades.webp" width="980" height="715" loading="lazy" alt="Mercado com o custo de compra, a receita prevista, as taxas e a idade dos dados."></a>
+          <div class="feature-copy"><span class="overline">Decide com os dados à frente</span><h3>Encontra as<br>oportunidades.</h3><span class="small-rule" aria-hidden="true"></span><p>Compara lotes, custos e lucro estimado antes de decidires.</p><ul class="check-list"><li>Compra, revenda e taxas na mesma vista</li><li>Lotes comparados por unidade</li><li>Idade dos preços e limites da estimativa visíveis</li></ul><p class="caption">As estimativas dependem dos preços lidos e de conseguires vender.</p></div>
+        </article>
+        <article class="feature-panel" id="feature-receitas" data-panel-group="features" data-panel="receitas">
+          <a class="product-frame feature-image" href="img/planeador.webp" data-zoom data-caption="Planeador: várias receitas, uma lista de compras." aria-label="Ampliar a captura do planeador"><img src="img/planeador.webp" width="1080" height="680" loading="lazy" alt="Planeador de receitas com custos e lucro estimado para várias receitas."></a>
+          <div class="feature-copy"><span class="overline">Do mercado à bancada</span><h3>Várias receitas.<br>Uma lista.</h3><span class="small-rule" aria-hidden="true"></span><p>Junta as receitas que queres fabricar e vê o que falta comprar.</p><ul class="check-list"><li>Ingredientes partilhados somados</li><li>O que tens na mochila conta uma vez</li><li>Compras por lotes inteiros e sobras visíveis</li></ul></div>
+        </article>
+        <article class="feature-panel" id="feature-profissoes" data-panel-group="features" data-panel="profissoes">
+          <a class="product-frame feature-image" href="img/subir-profissao.webp" data-zoom data-caption="Profissões: uma rota por etapas até ao nível que queres." aria-label="Ampliar a captura de profissões"><img src="img/subir-profissao.webp" width="1080" height="680" loading="lazy" alt="Rota para subir uma profissão com etapas, receitas e custos."></a>
+          <div class="feature-copy"><span class="overline">Um nível de cada vez</span><h3>Escolhe a rota.<br>Prepara o craft.</h3><span class="small-rule" aria-hidden="true"></span><p>Planeia o caminho até ao nível que queres, com os custos de cada etapa à vista.</p><ul class="check-list"><li>Rotas por custo ou lucro estimado</li><li>Receitas alternativas em cada etapa</li><li>Lista de compras para o plano escolhido</li></ul></div>
+        </article>
+        <article class="feature-panel" id="feature-lucros" data-panel-group="features" data-panel="lucros">
+          <a class="product-frame feature-image" href="img/lucros.webp" data-zoom data-caption="Lucros e kamas: entradas, saídas e origem dos movimentos." aria-label="Ampliar a captura de lucros"><img src="img/lucros.webp" width="1080" height="680" loading="lazy" alt="Página de Lucros e kamas com entradas, saídas e movimentos por dia."></a>
+          <div class="feature-copy"><span class="overline">Segue os teus kamas</span><h3>Vê o que entrou.<br>E o que saiu.</h3><span class="small-rule" aria-hidden="true"></span><p>Percebe o resultado dos movimentos que a app registou enquanto jogavas.</p><ul class="check-list"><li>Entradas e saídas por dia</li><li>Mercado, combates e missões</li><li>Taxas e deslocações também contam</li></ul></div>
+        </article>
+        <article class="feature-panel" id="feature-almanax" data-panel-group="features" data-panel="almanax">
+          <a class="product-frame feature-image" href="img/almanax.webp" data-zoom data-caption="Almanax: os próximos 14 dias de oferendas e bónus." aria-label="Ampliar a captura do Almanax"><img src="img/almanax.webp" width="1080" height="680" loading="lazy" alt="Almanax com oferendas, bónus, custos e lista de compras."></a>
+          <div class="feature-copy"><span class="overline">O dia certo faz diferença</span><h3>Escolhe os dias<br>que compensam.</h3><span class="small-rule" aria-hidden="true"></span><p>Consulta as oferendas e os bónus dos próximos dias, com o custo e a recompensa para o teu nível.</p><ul class="check-list"><li>Calendário dos próximos 14 dias</li><li>Comparação dos custos das oferendas</li><li>Lista de compras para os dias escolhidos</li></ul></div>
+        </article>
+        <article class="feature-panel" id="feature-missoes" data-panel-group="features" data-panel="missoes">
+          <a class="product-frame feature-image" href="img/missoes.webp" data-zoom data-caption="Missões: objetivos por concluir e referências dos guias." aria-label="Ampliar a captura de missões"><img src="img/missoes.webp" width="1080" height="680" loading="lazy" alt="Guia de missões com objetivos e indicação da fonte do guia."></a>
+          <div class="feature-copy"><span class="overline">Um objetivo de cada vez</span><h3>Sabe o que falta.<br>E para onde ir.</h3><span class="small-rule" aria-hidden="true"></span><p>Organiza as missões e consulta orientações da comunidade sem perder o próximo passo.</p><ul class="check-list"><li>Objetivos por concluir à vista</li><li>Referências aos guias da comunidade</li><li>Um cartão para acompanhar a missão no jogo</li></ul></div>
+        </article>
       </div>
-      <div class="grid">
-        <article class="card card--row card--open span-3">
-          <h3>Separador de flips do Mercado</h3>
-          <p>Os itens lidos ordenados pelo lucro depois da taxa, e um pop-up ao abrir cada item.</p>
-          <div class="panel"><img class="frame__img" src="img/oportunidades.webp" alt="Separador Oportunidades com um item, o custo de compra e o lucro previsto" loading="lazy" width="980" height="715"></div>
-        </article>
-        <article class="card card--row card--open span-3">
-          <h3>Planeador de receitas</h3>
-          <p>Várias receitas juntas: compras somadas, a mochila usada uma vez, lotes inteiros e o lucro de cada uma.</p>
-          <div class="panel"><img class="frame__img" src="img/planeador.webp" alt="Planeador com quatro receitas, o lucro de cada uma e o lucro do plano" loading="lazy" width="1080" height="680"></div>
-        </article>
-        <article class="card card--row card--open span-3">
-          <h3>Rota para subir profissão</h3>
-          <p>A rota mais barata ou com mais lucro até ao nível que queres, etapa a etapa, com receitas para trocar.</p>
-          <div class="panel"><img class="frame__img" src="img/subir-profissao.webp" alt="Subir profissão com a rota de Alfaiate, o custo, o que rende e as etapas" loading="lazy" width="1080" height="680"></div>
-        </article>
-        <article class="card card--row card--open span-3">
-          <h3>Página de Lucros e kamas</h3>
-          <p>O que entrou e saiu por dia: mercado, combates, missões, zaaps e taxas.</p>
-          <div class="panel"><img class="frame__img" src="img/lucros.webp" alt="Lucros da semana com as entradas, as saídas e de onde veio cada parte" loading="lazy" width="1080" height="680"></div>
-        </article>
+      <p class="screenshots-caption">Capturas reais da app. Os valores apresentados variam com o servidor e as leituras.</p>
+      <div class="benefits">
+        <article><span class="benefit-icon"><svg class="icon" aria-hidden="true"><use href="#i-flask"/></svg></span><h3>Planeia as receitas</h3><p>Vê os ingredientes, os custos e as alternativas antes de produzir.</p></article>
+        <article><span class="benefit-icon"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg></span><h3>Escolhe os dias certos</h3><p>Consulta o Almanax e compara o custo das oferendas com o que recebes.</p></article>
+        <article><span class="benefit-icon"><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg></span><h3>Segue o próximo objetivo</h3><p>Organiza as missões para saberes sempre o que fazer a seguir.</p></article>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="section" id="personagem" aria-labelledby="personagem-h" style="--hm: 2">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="personagem-h">Almanax e Guia de missões. <span class="muted">O dia certo e o caminho certo.</span></h2>
-      </div>
-      <div class="grid">
-        <article class="card card--row card--open span-6">
-          <h3>Almanax dos próximos 14 dias</h3>
-          <p>O bónus, a oferenda, quanto custa e o que rende para o teu nível. Os dias que compensam ficam marcados.</p>
-          <div class="panel"><img class="frame__img" src="img/almanax.webp" alt="Calendário do Almanax com a oferenda, o custo e o que cada dia rende" loading="lazy" width="1080" height="680"></div>
-        </article>
-        <article class="card card--row card--open span-6">
-          <h3>Guia de missões</h3>
-          <p>O que falta em cada missão e para onde ir, com dicas de guias da comunidade. O guia vem sempre indicado.</p>
-          <div class="panel"><img class="frame__img" src="img/missoes.webp" alt="Guia de missões com o livro de missões e os objetivos da missão aberta" loading="lazy" width="1080" height="680"></div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="overlays" aria-labelledby="overlays-h" style="--hm: 2">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="overlays-h">Overlays por cima do jogo. <span class="muted">Ficam onde os pões.</span></h2>
-      </div>
-      <div class="grid grid--top fill">
-        <div class="span-5">
-          <ul class="ov-list">
-            <li><b>Pop-up do mercado</b> com a compra, a revenda e o lucro, lote a lote.</li>
-            <li><b>Cartão da missão</b> com o próximo objetivo e o /travel.</li>
-            <li><b>Lista de compras</b> do Almanax e do plano, que se risca sozinha com a mochila.</li>
-            <li><b>Editar overlays</b> com Alt+E: arrastas, alinhas e escondes cada um.</li>
-          </ul>
-        </div>
-        <div class="ov-stack span-6 start-7" role="img" aria-label="A lista de overlays, a lista de compras do Almanax e o cartão da missão por cima do jogo">
-          <div class="ov-a"><img src="img/overlays.webp" alt="" loading="lazy" width="314" height="465"></div>
-          <div class="ov-b"><img src="img/lista-almanax.webp" alt="" loading="lazy" width="340" height="310"></div>
-          <div class="ov-c"><img src="img/cartao-missao.webp" alt="" loading="lazy" width="380" height="764"></div>
+    <section class="overlays-section section" id="overlays" aria-labelledby="overlays-title">
+      <div class="container overlays-grid">
+        <div class="overlays-copy"><span class="overline">A informação acompanha-te</span><h2 id="overlays-title">Perto do jogo.<br>Onde fizer sentido.</h2><p>Os overlays deixam a informação útil por cima do jogo. Pões cada cartão onde te dá mais jeito.</p><ul class="check-list"><li>Compra, revenda e lucro estimado do item aberto</li><li>A lista de compras do Almanax</li><li>O próximo objetivo da tua missão</li></ul><div class="keyboard-hint"><kbd>Alt</kbd><span>+</span><kbd>E</kbd><span>para editar a posição dos overlays</span></div></div>
+        <div class="overlay-gallery">
+          <a href="img/overlays.webp" class="overlay-preview overlay-market" data-zoom data-caption="O gestor dos overlays: mostra e posiciona os cartões de que precisas." aria-label="Ampliar o gestor dos overlays"><img src="img/overlays.webp" alt="Gestor dos overlays com controlos para mostrar e trazer cada cartão." width="314" height="465" loading="lazy"><span>Gestor de overlays</span></a>
+          <a href="img/lista-almanax.webp" class="overlay-preview" data-zoom data-caption="A lista de compras do Almanax por cima do jogo." aria-label="Ampliar a lista do Almanax"><img src="img/lista-almanax.webp" alt="Lista de compras das oferendas do Almanax." width="340" height="310" loading="lazy"><span>Lista de compras</span></a>
+          <a href="img/cartao-missao.webp" class="overlay-preview" data-zoom data-caption="O cartão da missão que estás a acompanhar." aria-label="Ampliar o cartão de missão"><img src="img/cartao-missao.webp" alt="Cartão de missão com os objetivos por concluir." width="380" height="764" loading="lazy"><span>Missão</span></a>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="section" id="instalar" aria-labelledby="instalar-h" style="--hm: 2">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="instalar-h">Instalação em 3 passos. <span class="muted">Fazes isto uma vez.</span></h2>
-      </div>
-      <div class="grid grid--top fill">
-        <ol class="steps span-6">
-          <li>Descarrega o instalador com o código de acesso e abre-o. Se o Windows avisar, carrega em Mais informações e depois em Executar mesmo assim.</li>
-          <li>Se faltar o Npcap, o instalador abre a página dele. Instala-o com as opções que vêm marcadas.</li>
-          <li>Abre a app antes de entrar no jogo. A partir daí atualiza-se sozinha.</li>
-        </ol>
-        <div class="span-6 start-7 stats" data-moment="counter-rolls">
-          <div class="stat"><p class="t-stat">67 MB</p><p class="t-small muted">o instalador, com tudo o que a app precisa</p></div>
-          <div class="stat"><p class="t-stat">3 h</p><p class="t-small muted">entre cada procura de atualizações</p></div>
-          <div class="stat"><p class="t-stat">0 €</p><p class="t-small muted">sem conta nem subscrição</p></div>
-        </div>
-      </div>
-    </div>
-  </section>
+    <section class="section container install-section" id="instalar" aria-labelledby="install-title">
+      <div class="section-heading centered"><span class="overline">Do download ao primeiro jogo</span><h2 id="install-title">Instala uma vez.<br>Abre e joga.</h2><p>O instalador guia-te pelo início. As versões novas chegam pela própria app.</p></div>
+      <ol class="install-steps">
+        <li><span class="step-icon"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></span><h3>Descarrega a app</h3><p>Usa o código de acesso ou a versão disponível no teu pedido aprovado.</p><a class="text-link" href="#descarregar">Ir para o download</a></li>
+        <li><span class="step-icon"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg></span><h3>Prepara o Npcap</h3><p>Se ainda não estiver instalado, o instalador abre a página do Npcap para o preparares.</p><a class="text-link" href="https://npcap.com/#download" target="_blank" rel="noopener noreferrer">Página oficial do Npcap<span class="sr-only"> (abre noutro separador)</span></a></li>
+        <li><span class="step-icon"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><h3>Entra no jogo</h3><p>Abre o Companion antes de entrares no Dofus e cola a tua chave de ativação quando for pedida.</p><span class="step-note">A informação aparece enquanto jogas.</span></li>
+      </ol>
+    </section>
 
-  <section class="section" id="descarregar" aria-labelledby="descarregar-h">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="descarregar-h">Download do instalador. <span class="muted">Pede a tua key.</span></h2>
+    <section class="section container faq-section" id="duvidas" aria-labelledby="faq-title">
+      <div class="faq-intro"><span class="overline">Antes de começares</span><h2 id="faq-title">As dúvidas<br>mais comuns.</h2><p>O essencial para saberes o que esperar.</p></div>
+      <div class="faq-list">
+        <details><summary>O Companion é gratuito?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Sim. Este projeto é partilhado com amigos, sem subscrição. O acesso à app depende de uma chave aprovada.</p></details>
+        <details><summary>O código de download é a chave da app?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>São diferentes. O código de download permite obter o instalador. A chave de ativação é pedida quando abres a app. Se tiveres um pedido aprovado, podes descarregar aqui a versão do teu canal e copiar a tua chave.</p></details>
+        <details><summary>Em que computadores funciona?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>O instalador é para Windows 10 e 11. A app usa o Npcap para acompanhar os dados do jogo. A chave fica associada ao PC onde a ativares pela primeira vez.</p></details>
+        <details><summary>A app joga ou compra por mim?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Não. A app apresenta informação e cálculos a partir do que lê do jogo. As decisões, compras, vendas e ações no jogo ficam contigo. Este projeto é independente e não é afiliado à Ankama.</p></details>
+        <details><summary>O lucro apresentado é garantido?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Não. É uma estimativa com base nos preços e pressupostos disponíveis. O preço pode mudar e um anúncio não confirma uma venda. Confirma a idade dos dados, os custos e a procura antes de investir.</p></details>
+        <details><summary>Como recupero o meu pedido noutro browser?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Guarda o código de recuperação mostrado depois do pedido. Com esse código podes abrir o estado do pedido noutro browser ou PC. Não o partilhes: dá acesso à tua chave quando for aprovada.</p><button class="text-link" type="button" data-open-access="recover">Recuperar o meu pedido</button></details>
       </div>
-      <div class="grid grid--top fill">
-        <div class="span-5">
-          <form class="form" id="dl" action="https://tfnlkgfvnjjpjilbnpmx.supabase.co/functions/v1/download" method="post" novalidate>
-            <div class="field"><label for="f-code">Código de acesso</label>
-              <input id="f-code" name="code" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" required aria-describedby="f-code-err">
-              <p class="field__error" id="f-code-err" hidden>Escreve o código de acesso que te deram, com os traços.</p></div>
-            <div class="btn-row"><button class="btn btn--primary" type="submit">Descarregar a app</button></div>
-            <p class="form__status" role="status" data-form-status></p>
-            <p class="t-small muted" id="dl-meta">DofusCompanionSetup para Windows 10 e 11. O download começa logo.</p>
-          </form>
-        </div>
-        <!-- keys (as in the AION 2 Companion): ask with a nickname, the admin approves in admin.html, the key shows up here.
-             No login: this browser keeps a random recovery code (localStorage); the server only keeps its SHA-256. -->
-        <div class="span-6 start-7 keycard" id="key">
-          <form class="form" id="key-ask" novalidate data-fix="Escreve o teu nickname.">
-            <h3 class="t-h3">Pedir a key</h3>
-            <p class="muted">A app só abre com uma key. Escreve o teu nickname: quando o pedido for aprovado, a key aparece aqui.</p>
-            <div class="field"><label for="f-nick">Nickname</label>
-              <input id="f-nick" name="nickname" type="text" autocomplete="nickname" maxlength="32" minlength="2" required aria-describedby="f-nick-err">
-              <p class="field__error" id="f-nick-err" hidden>Escreve o teu nickname (2 a 32 letras).</p></div>
-            <div class="btn-row"><button class="btn btn--primary" type="submit">Pedir key</button>
-              <button class="btn btn--secondary" type="button" id="key-open-toggle">Já pedi</button></div>
-            <p class="form__status" role="status" id="key-ask-status"></p>
-            <p class="t-small muted">Sem conta: este browser lembra-se do teu pedido.</p>
-          </form>
-          <form class="keyopen" id="key-open" hidden novalidate>
-            <div class="field"><label for="f-rec">Código de recuperação</label>
-              <input id="f-rec" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
-            <div class="btn-row"><button class="btn btn--secondary" type="submit">Abrir o meu pedido</button></div>
-          </form>
-          <div class="keystate" id="key-state" hidden>
-            <div class="keystate__head"><h3 class="t-h3" id="key-nick"></h3><span class="pill" id="key-pill"></span><span class="pill pill--canal" id="key-canal" hidden></span></div>
-            <p class="muted" id="key-text"></p>
-            <div class="keybox" id="key-box" hidden><code id="key-value"></code><button class="btn btn--primary btn--sm" type="button" id="key-copy">Copiar</button></div>
-            <!-- the setup of the key's channel (a beta tester gets the beta version, without the access code) -->
-            <form id="key-dl" method="post" action="https://tfnlkgfvnjjpjilbnpmx.supabase.co/functions/v1/keys/download" hidden>
-              <input type="hidden" name="recovery" id="key-dl-rec">
-              <button class="btn btn--secondary" type="submit" id="key-dl-btn">Descarregar a tua versão</button>
+    </section>
+
+    <section class="download-section section" id="descarregar" aria-labelledby="download-title">
+      <div class="container download-container">
+        <div class="section-heading centered"><span class="overline">O próximo passo é teu</span><h2 id="download-title">Pronto para jogar<br>com mais clareza?</h2><p>Descarrega o instalador ou pede acesso à app.</p></div>
+        <div class="access-card">
+          <nav class="access-tabs tab-list" data-tabs="access" aria-label="Download e acesso">
+            <a href="#access-download" data-tab="download">Descarregar</a>
+            <a href="#access-request" data-tab="request">Pedir acesso</a>
+            <a href="#access-recover" data-tab="recover">Recuperar pedido</a>
+          </nav>
+          <section id="access-download" data-panel-group="access" data-panel="download">
+            <form id="dl" class="access-form" action="https://tfnlkgfvnjjpjilbnpmx.supabase.co/functions/v1/download" method="post" novalidate>
+              <div><h3>Já tens o código de download?</h3><p>Escreve o código que te deram para obteres o instalador.</p></div>
+              <div class="field"><label for="f-code">Código de acesso</label><input id="f-code" name="code" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" required aria-describedby="f-code-hint f-code-err"><p class="field-hint" id="f-code-hint">Este código descarrega o instalador. A ativação da app usa a tua key.</p><p class="field-error" id="f-code-err" role="alert" hidden></p></div>
+              <button class="button button-primary" type="submit"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Descarregar a app</button>
+              <p id="dl-meta" class="download-meta" aria-live="polite">Instalador para Windows 10 e 11.</p>
             </form>
-            <div class="keyrec" id="key-rec"><span class="t-small muted">Código de recuperação (guarda-o para abrires o pedido noutro browser ou PC)</span><code id="key-rec-value"></code></div>
-            <button class="btn btn--secondary btn--sm" type="button" id="key-forget">Fazer outro pedido</button>
-          </div>
+            <p class="access-footnote">Ainda não tens chave para a app? <button type="button" class="text-link" data-open-access="request">Pedir uma key</button></p>
+          </section>
+          <section id="access-request" data-panel-group="access" data-panel="request">
+            <form id="key-ask" class="access-form js-required" novalidate>
+              <div><h3>Pede a tua chave da app.</h3><p>Deixa o teu nickname. Quando o pedido for aprovado, a chave e a tua versão aparecem aqui.</p></div>
+              <div class="field"><label for="f-nick">Nickname</label><input id="f-nick" name="nickname" type="text" autocomplete="nickname" minlength="2" maxlength="32" required aria-describedby="f-nick-hint f-nick-err"><p class="field-hint" id="f-nick-hint">Entre 2 e 32 caracteres. Não precisas de criar uma conta.</p><p class="field-error" id="f-nick-err" role="alert" hidden></p></div>
+              <button class="button button-primary" type="submit">Pedir key</button>
+              <p class="form-status" id="key-ask-status" role="status" aria-live="polite"></p>
+              <p class="field-hint">Este browser guarda o teu pedido. Guarda também o código de recuperação para o abrires noutro dispositivo.</p>
+            </form>
+            <div class="key-state" id="key-state" hidden>
+              <div class="key-state-heading"><h3 id="key-nick"></h3><span class="status-pill" id="key-pill"></span><span class="status-pill channel-pill" id="key-canal" hidden></span></div>
+              <p id="key-text" role="status" aria-live="polite"></p>
+              <div class="key-box" id="key-box" hidden><code id="key-value"></code><button class="button button-primary button-small" id="key-copy" type="button">Copiar</button></div>
+              <form id="key-dl" method="post" action="https://tfnlkgfvnjjpjilbnpmx.supabase.co/functions/v1/keys/download" hidden><input type="hidden" name="recovery" id="key-dl-rec"><button class="button button-primary" id="key-dl-btn" type="submit">Descarregar a tua versão</button></form>
+              <div class="recovery-box"><span>Código de recuperação</span><code id="key-rec-value"></code><p>Guarda-o num local privado. Permite abrir este pedido noutro browser ou PC.</p></div>
+              <div class="state-actions"><button class="button button-secondary button-small" id="key-refresh" type="button">Atualizar estado</button><button class="text-link" id="key-forget" type="button" hidden>Fazer outro pedido</button></div>
+              <p class="form-status" id="key-state-status" role="status" aria-live="polite"></p>
+            </div>
+          </section>
+          <section id="access-recover" data-panel-group="access" data-panel="recover">
+            <form id="key-open" class="access-form js-required" novalidate>
+              <div><h3>Volta ao teu pedido.</h3><p>Usa o código de recuperação que guardaste quando pediste acesso.</p></div>
+              <div class="field"><label for="f-rec">Código de recuperação</label><input id="f-rec" name="recovery" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" required aria-describedby="f-rec-err"><p class="field-error" id="f-rec-err" role="alert" hidden></p></div>
+              <button class="button button-primary" type="submit">Abrir o meu pedido</button>
+              <p class="form-status" id="key-open-status" role="status" aria-live="polite"></p>
+            </form>
+          </section>
+          <noscript><p class="noscript-note">O download por código funciona sem JavaScript. Para pedir ou recuperar uma key, ativa o JavaScript neste browser.</p></noscript>
         </div>
       </div>
-    </div>
-  </section>
-</main>
+    </section>
+  </main>
 
-<footer class="footer closing footer--dark" id="contact" aria-labelledby="close-h">
-  <div class="wrap">
-    <div class="closing__cta close--type">
-      <div class="section-head">
-        <h2 id="close-h">Pronto para o próximo flip</h2>
-        <p>Instala uma vez; as versões novas chegam sozinhas.</p>
-      </div>
-      <a class="btn btn--primary btn--xl btn--wide" href="#descarregar">Descarregar a app<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-    </div>
-    <div class="closing__links">
-      <div class="grid">
-        <div class="span-6 stack-4">
-          <a class="nav__logo" href="#top"><img src="logo.png" alt="" width="28" height="28">Dofus Companion</a>
-          <p class="footer__lede">Uma app para Dofus Unity, feita por um jogador para os amigos.</p>
-        </div>
-        <div class="span-6 start-7 footer__col"><h3>Página</h3><ul><li><a href="#economia">Economia</a></li><li><a href="#personagem">Almanax e missões</a></li><li><a href="#overlays">Overlays</a></li><li><a href="#instalar">Instalação</a></li></ul></div>
-      </div>
-      <div class="footer__legal">
-        <span>&copy; 2026 PureGreatness. Dofus é uma marca da Ankama; este projeto não é afiliado à Ankama.</span>
-      </div>
-    </div>
-  </div>
-</footer>
-
-<nav class="actionbar" aria-label="Ação rápida">
-  <a class="btn btn--primary" href="#descarregar">Descarregar a app</a>
-</nav>
-
-<script>
-  // the download function sends a wrong code back with ?erro=1: the reason goes under the field, like system.js does
-  (function () {
-    var f = document.getElementById('f-code'), e = document.getElementById('f-code-err');
-    if (new URLSearchParams(location.search).get('erro')) {
-      e.textContent = 'Esse código não está certo. Confirma-o e escreve-o outra vez.';
-      e.hidden = false; f.setAttribute('aria-invalid', 'true');
-      history.replaceState(null, '', location.pathname + '#descarregar');
-    }
-    fetch('https://tfnlkgfvnjjpjilbnpmx.supabase.co/functions/v1/download').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
-      if (!j) return;
-      var mb = (j.size / 1048576).toFixed(1).replace('.', ',');
-      document.getElementById('dl-meta').textContent = 'DofusCompanionSetup ' + j.version + ', ' + mb + ' MB, para Windows 10 e 11. O download começa logo.';
-    }).catch(function () {});
-  })();
-</script>
-<script>
-  // keys (as in the AION 2 Companion, site/functions/keys): a request with a nickname; this browser keeps a random
-  // recovery code that opens the request again (the server only keeps its SHA-256); the key shows up once approved
-  (function () {
-    var API = 'https://tfnlkgfvnjjpjilbnpmx.supabase.co/functions/v1/keys/', KEEP = 'dc-key-recovery';
-    var $ = function (id) { return document.getElementById(id); };
-    var ask = $('key-ask'), open = $('key-open'), state = $('key-state'), status = $('key-ask-status');
-    function stored() { try { return localStorage.getItem(KEEP); } catch (e) { return null; } }
-    function keep(v) { try { v ? localStorage.setItem(KEEP, v) : localStorage.removeItem(KEEP); } catch (e) {} }
-    function newCode() {
-      var b = crypto.getRandomValues(new Uint8Array(32)), s = '';
-      for (var i = 0; i < b.length; i++) s += String.fromCharCode(b[i]);
-      return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-    }
-    function post(path, body) {
-      return fetch(API + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
-        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { j._status = r.status; return j; }); });
-    }
-    var TEXT = {
-      pending: ['À espera', 'pill--wait', 'O pedido ainda não foi aprovado. Volta mais tarde: esta página mostra a key quando for aprovado.'],
-      approved: ['Aprovado', 'pill--ok', 'Abre a app e cola a key. Ela fica ligada ao PC onde a ativares pela primeira vez.'],
-      rejected: ['Recusado', 'pill--no', 'O teu pedido foi recusado.'],
-      revoked: ['Revogada', 'pill--no', 'A tua key foi revogada.']
-    };
-    function show(j, code) {
-      var t = TEXT[j.status] || TEXT.pending;
-      ask.hidden = true; open.hidden = true; state.hidden = false;
-      $('key-nick').textContent = 'Pedido de ' + j.nickname;
-      $('key-pill').textContent = t[0]; $('key-pill').className = 'pill ' + t[1];
-      $('key-text').textContent = t[2];
-      // a key with an end: "Válida até 31/12/2026"; once it ended, the app no longer opens until the key is extended
-      if (j.status === 'approved' && j.expires_at) {
-        var end = new Date(j.expires_at).toLocaleDateString('pt-PT');
-        if (j.expired) {
-          $('key-pill').textContent = 'Expirada'; $('key-pill').className = 'pill pill--no';
-          $('key-text').textContent = 'A tua key expirou a ' + end + '. A app não abre até ela ser prolongada: pede uma renovação.';
-        } else {
-          $('key-text').textContent = t[2] + ' Válida até ' + end + '.';
-        }
-      }
-      var canal = $('key-canal');
-      canal.hidden = !(j.status === 'approved' && j.canal);
-      canal.textContent = j.canal === 'beta' ? 'Beta' : 'Amigos';
-      canal.className = 'pill ' + (j.canal === 'beta' ? 'pill--beta' : 'pill--canal');
-      $('key-box').hidden = !j.key; $('key-value').textContent = j.key || '';
-      $('key-dl').hidden = !(j.key && j.version) || !!j.expired; $('key-dl-rec').value = code;
-      $('key-dl-btn').textContent = j.canal === 'beta' ? 'Descarregar a versão beta (' + j.version + ')' : 'Descarregar a tua versão (' + j.version + ')';
-      $('key-rec-value').textContent = code;
-      $('key-forget').hidden = !(j.status === 'rejected' || j.status === 'revoked');
-    }
-    function load(code, quiet) {
-      return post('status', { recovery: code }).then(function (j) {
-        if (j._status === 200) { keep(code); show(j, code); return true; }
-        if (j._status === 404) { if (!quiet) status.textContent = 'Não há nenhum pedido com esse código.'; keep(null); }
-        else if (!quiet) status.textContent = 'O servidor das keys não respondeu. Tenta outra vez daqui a pouco.';
-        return false;
-      }).catch(function () { if (!quiet) status.textContent = 'Sem ligação ao servidor das keys. Tenta outra vez.'; return false; });
-    }
-    ask.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var nick = $('f-nick').value.trim();
-      if (nick.length < 2) return;
-      var code = newCode();
-      status.textContent = 'A enviar…';
-      post('request', { nickname: nick, recovery: code }).then(function (j) {
-        if (j._status === 200) { keep(code); status.textContent = ''; show({ nickname: j.nickname, status: 'pending' }, code); }
-        else if (j.error === 'nickname_taken') { status.textContent = 'Esse nickname já tem um pedido. Abre-o com o código de recuperação.'; open.hidden = false; }
-        else if (j.error === 'rate_limited') status.textContent = 'Demasiados pedidos. Espera um bocado e tenta outra vez.';
-        else if (j.error === 'bad_nickname') status.textContent = 'Esse nickname não serve: usa 2 a 32 letras, sem < nem >.';
-        else status.textContent = 'O servidor das keys não respondeu. Tenta outra vez daqui a pouco.';
-      }).catch(function () { status.textContent = 'Sem ligação ao servidor das keys. Tenta outra vez.'; });
-    });
-    $('key-open-toggle').addEventListener('click', function () { open.hidden = !open.hidden; if (!open.hidden) $('f-rec').focus(); });
-    open.addEventListener('submit', function (e) { e.preventDefault(); var c = $('f-rec').value.trim(); if (c) load(c, false); });
-    $('key-copy').addEventListener('click', function () {
-      var b = this; navigator.clipboard.writeText($('key-value').textContent).then(function () { b.textContent = 'Copiada'; setTimeout(function () { b.textContent = 'Copiar'; }, 2000); });
-    });
-    $('key-forget').addEventListener('click', function () { keep(null); state.hidden = true; ask.hidden = false; });
-    var saved = stored();
-    if (saved) load(saved, true);
-    // the keys function sends a failed download back with ?chave=…
-    var why = new URLSearchParams(location.search).get('chave');
-    if (why) {
-      status.textContent = { 'sem-acesso': 'Esse pedido não tem uma key aprovada.', 'sem-versao': 'Ainda não há versão para o teu canal. Tenta mais tarde.', 'expirada': 'A tua key expirou: pede uma renovação.' }[why]
-        || 'O download falhou. Tenta outra vez daqui a pouco.';
-      if (saved) setTimeout(function () { $('key-text').textContent = status.textContent; }, 1500);
-      history.replaceState(null, '', location.pathname + '#descarregar');
-    }
-  })();
-</script>
-<script type="module" src="assets/system.js"></script>
-<script type="module" src="assets/motion/motion.js"></script>
-<script type="module" src="assets/layout/layout.js"></script>
+  <footer class="site-footer" id="contact"><div class="container footer-inner"><a class="brand" href="#top"><img src="logo.png" alt="" width="34" height="34"><span>Dofus Companion</span></a><p>Feito por um jogador, para jogadores.</p><nav aria-label="Rodapé"><a href="#funcoes">Funções</a><a href="#instalar">Instalação</a><a href="#descarregar">Download</a></nav></div><div class="container footer-legal">© PureGreatness. Dofus é uma marca da Ankama. Este projeto não é afiliado à Ankama.</div></footer>
+  <dialog id="image-dialog" class="image-dialog" aria-labelledby="image-dialog-caption"><button class="icon-button dialog-close" type="button" aria-label="Fechar imagem" autofocus><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button><img id="image-dialog-img" alt=""><p id="image-dialog-caption"></p></dialog>
 </body>
 </html>

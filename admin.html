@@ -5,64 +5,21 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<title>Keys · admin</title>
+<title>Administração · Dofus Companion</title>
 <link rel="icon" href="favicon.ico">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-/* Admin of the keys (csharp/docs/design/keys-preview.html, part 2). The admin key stays in this tab only (sessionStorage)
-   and goes only to the keys function, in the X-Admin-Key header. */
-:root{
-  --win:#0d141c; --surface:#111923; --card:#1b2634; --raised:#22303f; --line:#2a3a4e; --soft:#223044;
-  --fg:#f0f4fa; --muted:#b8c6d7; --faint:#8a9bb0; --accent:#8AB9F5; --accentfill:#223753; --good:#8BD8BA; --goodfill:#1F3B3A;
-  --amber:#f0b357; --amberfill:#40371F; --bad:#F3A1A5; --badfill:#3e2329; --beta:#c9a7f5; --betafill:#33284a; color-scheme:dark;
-}
-*{box-sizing:border-box}
-body{margin:0;background:#070b10;color:var(--fg);font:14px/1.45 Inter,"Segoe UI",system-ui,sans-serif;padding:24px 16px 48px}
-.wrap{max-width:1100px;margin:0 auto;display:grid;gap:14px}
-[hidden]{display:none!important}
-h1{font-size:22px;margin:0}
-.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
-.seg button{border:0;padding:6px 12px;color:var(--muted);background:var(--card);font:inherit;cursor:pointer}
-.seg button.on{background:var(--accentfill);color:var(--accent)}
-.chan{display:flex;gap:10px;margin-left:auto}
-.chan div{background:var(--card);border-radius:8px;padding:6px 12px;display:flex;gap:8px;align-items:baseline}
-.chan b{font:600 14px "JetBrains Mono",monospace}
-.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:auto}
-table{width:100%;border-collapse:collapse;font-size:13px}
-th{font-size:11px;color:var(--faint);text-transform:uppercase;letter-spacing:.05em;text-align:left;padding:9px;border-bottom:1px solid var(--line);font-weight:500}
-td{padding:9px;border-bottom:1px solid var(--soft);white-space:nowrap;vertical-align:middle}
-tr:last-child td{border-bottom:0}
-.empty{padding:22px;color:var(--faint);text-align:center}
-.btn{background:var(--raised);border:1px solid var(--line);color:var(--fg);border-radius:6px;padding:5px 12px;font:500 13px Inter,sans-serif;cursor:pointer;white-space:nowrap}
-.btn:hover{border-color:var(--accent)}
-.btn.pri{background:var(--accent);border-color:var(--accent);color:#0d141c;font-weight:600}
-.btn.good{background:var(--goodfill);border-color:#2d5a52;color:var(--good)}
-.btn.bad{background:transparent;border-color:#5a3540;color:var(--bad)}
-.btn:disabled{opacity:.5;cursor:default}
-.acts{display:flex;gap:6px}
-.pill{font-size:12px;padding:1px 9px;border-radius:999px;display:inline-block}
-.pill.beta{background:var(--betafill);color:var(--beta)} .pill.amigos{background:var(--accentfill);color:var(--accent)}
-.pill.on{background:var(--goodfill);color:var(--good)} .pill.off{background:var(--badfill);color:var(--bad)} .pill.wait{background:var(--amberfill);color:var(--amber)}
-.ipwarn{color:var(--amber);font-size:12px}
-.soon{color:var(--amber)}
-.expired{color:var(--bad)}
-input.days{width:70px}
-.faint{color:var(--faint)}
-.login{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;display:grid;gap:10px;max-width:460px}
-input{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px 10px;color:var(--fg);font:13px "JetBrains Mono",monospace;width:100%}
-.msg{font-size:13px;color:var(--amber);min-height:18px}
-.small{font-size:12.5px;color:var(--faint)}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="admin.css">
 </head>
 <body>
 <div class="wrap">
+  <header class="admin-header"><a class="admin-brand" href="./"><img src="logo.png" alt="" width="38" height="38">Dofus Companion</a><a href="./">Voltar ao website</a></header>
   <form class="login" id="login">
-    <h1>Keys · admin</h1>
-    <p class="small">Cola a tua DOFUS_ADMIN_KEY. Fica só neste separador e só vai para o servidor das keys.</p>
-    <input id="admin-key" type="password" autocomplete="off" spellcheck="false" placeholder="DOFUS_ADMIN_KEY">
+    <h1>Administração</h1>
+    <p class="small">Gere pedidos, chaves e canais. A chave de administração fica guardada neste separador até saíres.</p>
+    <label for="admin-key">Chave de administração</label>
+    <input id="admin-key" type="password" autocomplete="off" spellcheck="false" required>
     <div><button class="btn pri" type="submit">Entrar</button></div>
-    <p class="msg" id="login-msg"></p>
+    <p class="msg" id="login-msg" role="status" aria-live="polite"></p>
   </form>
 
   <div id="main" hidden>
@@ -75,8 +32,8 @@ input{background:var(--card);border:1px solid var(--line);border-radius:6px;padd
       </span>
       <div class="chan"><div><span class="pill beta">Beta</span><b id="v-beta">…</b></div><div><span class="pill amigos">Amigos</span><b id="v-amigos">…</b></div></div>
     </div>
-    <p class="msg" id="msg"></p>
-    <div class="panel"><table id="table"></table></div>
+    <p class="msg" id="msg" role="status" aria-live="polite"></p>
+    <div class="panel" role="region" aria-label="Pedidos de acesso" tabindex="0"><table id="table" aria-label="Pedidos e chaves"></table></div>
     <p class="small">A versão de cada canal muda-se com o Claude ("põe a 0.42.0 nos beta"). Ao aprovar escolhes os dias da key (vazio = sem fim); quando acaba, a App do amigo deixa de abrir até a prolongares. Pausar fecha a App como uma key expirada e Retomar volta a abri-la, sem key nova. Revogar apaga a key e corta a App em segundos com internet (sem internet, até 24 h). Libertar o PC deixa a mesma key ser ativada noutro PC.</p>
     <div><button class="btn" type="button" id="logout">Sair</button></div>
   </div>
@@ -126,7 +83,7 @@ input{background:var(--card);border:1px solid var(--line);border-radius:6px;padd
       b.className = b.dataset.tab === tab ? 'on' : '';
     });
     if (!list.length) { t.innerHTML = '<tr><td class="empty">Nada aqui.</td></tr>'; return; }
-    var warn = function (r) { return r.same_ip && r.same_ip.length ? '<span class="ipwarn">⚠ mesmo IP que ' + r.same_ip.map(esc).join(', ') + '</span>' : '<span class="faint">—</span>'; };
+    var warn = function (r) { return r.same_ip && r.same_ip.length ? '<span class="ipwarn">Mesmo IP que ' + r.same_ip.map(esc).join(', ') + '</span>' : '<span class="faint">—</span>'; };
     if (tab === 'pending') {
       t.innerHTML = '<thead><tr><th>Nickname</th><th>Pedido</th><th>Aviso</th><th>Aprovar com o canal</th><th>Dias <span class="faint">(vazio = sem fim)</span></th><th></th></tr></thead><tbody>' +
         list.map(function (r) {
@@ -216,7 +173,7 @@ input{background:var(--card);border:1px solid var(--line);border-radius:6px;padd
       }
     }
     b.disabled = true;
-    call(act, body).then(refresh).catch(fail);
+    call(act, body).then(refresh).catch(fail).finally(function () { b.disabled = false; });
   });
   if (key) enter();
 })();

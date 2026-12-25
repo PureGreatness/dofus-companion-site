@@ -18,7 +18,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;650;700&family=Work+Sans:wght@400;450;500;600;650&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <script src="theme.js?v=1"></script>
+  <link rel="stylesheet" href="styles.css?v=themes-1">
+  <link rel="stylesheet" href="theme.css?v=1">
   <script src="site.js" defer></script>
   <script src="access.js" defer></script>
 </head>
@@ -48,6 +50,7 @@
         <a href="#funcoes">Funções</a><a href="#instalar">Como funciona</a><a href="#duvidas">Dúvidas</a>
       </nav>
       <a class="button button-primary header-download" href="#descarregar"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Descarregar</a>
+      <details class="theme-picker" data-theme-picker hidden><summary aria-label="Escolher tema"><svg class="theme-mode-icon theme-icon-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="theme-mode-icon theme-icon-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 13.3A9 9 0 0 1 10.7 3.5a9 9 0 1 0 9.8 9.8Z"/></svg><svg class="theme-mode-icon theme-icon-auto" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg><span data-theme-label>Automático</span><svg class="theme-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></summary><div class="theme-options" role="group" aria-label="Tema do website"><button type="button" data-theme-value="light" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><span class="theme-option-text">Claro</span><svg class="theme-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></button><button type="button" data-theme-value="dark" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 13.3A9 9 0 0 1 10.7 3.5a9 9 0 1 0 9.8 9.8Z"/></svg><span class="theme-option-text">Escuro</span><svg class="theme-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></button><button type="button" data-theme-value="auto" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg><span class="theme-option-text">Automático<small>Conforme o Windows</small></span><svg class="theme-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></button></div></details>
       <button class="menu-toggle icon-button" type="button" aria-label="Abrir menu" aria-controls="mobile-nav" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
     </div>
     <nav id="mobile-nav" class="mobile-nav container" aria-label="Navegação móvel" hidden>

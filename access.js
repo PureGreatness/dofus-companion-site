@@ -114,7 +114,15 @@
     const recovery = currentRecovery;
     $('key-refresh').disabled = true; $('key-state-status').textContent = 'A atualizar…';
     try { const data = await call('keys/status', { recovery }); if (recovery === currentRecovery) showState(data, recovery, false); }
-    catch (error) { $('key-state-status').textContent = error.status === 404 ? 'Este pedido já não está disponível. Confirma o teu código de recuperação.' : errorText(error); }
+    catch (error) {
+      if (recovery !== currentRecovery) return;
+      if (error.status === 404) {
+        showState({ nickname: $('key-nick').textContent, status: 'unavailable' }, recovery, false);
+        $('key-text').textContent = 'Este pedido já não está disponível. Confirma o teu código de recuperação ou faz outro pedido.';
+        $('key-forget').hidden = false;
+        if (saved() === recovery) store('');
+      } else $('key-state-status').textContent = errorText(error);
+    }
     finally { $('key-refresh').disabled = false; }
   });
   $('key-forget').addEventListener('click', () => {
